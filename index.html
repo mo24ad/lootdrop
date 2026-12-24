@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LootDrop — أسعار وتخفيضات الألعاب</title>
+  <meta name="description" content="LootDrop — تصفح تخفيضات وأسعار أكثر من 55 لعبة عبر PlayStation و Nintendo Switch 2 و Switch و Steam و Xbox." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231D1D1F'/%3E%3Crect x='6' y='10' width='20' height='12' rx='5' fill='none' stroke='%23FFFFFF' stroke-width='2.2'/%3E%3Cpath d='M11 16h4M13 14v4' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='15' r='1.2' fill='%23FFFFFF'/%3E%3Ccircle cx='18.5' cy='17.5' r='1.2' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav-wrap">
+    <div class="nav-inner">
+      <button type="button" class="brand" id="brandHome">
+        <span class="brand-mark">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="5"></rect>
+            <path d="M8 12h4M10 10v4"></path>
+            <circle cx="16.5" cy="11" r="1" fill="currentColor" stroke="none"></circle>
+            <circle cx="14.5" cy="13.5" r="1" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </span>
+        <span id="brandTitle" dir="ltr">LootDrop</span>
+        <span class="brand-sub" id="brandSub">أسعار الألعاب</span>
+      </button>
+
+      <nav class="nav-tabs" id="desktopTabs" aria-label="Navigation"></nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="searchToggleBtn" title="Search" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="Theme" aria-label="Theme"></button>
+        <button type="button" class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+        <button type="button" class="auth-btn" id="authNavBtn"></button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-strip" id="mobileTabs" aria-label="Mobile Navigation"></div>
+
+    <div class="search-bar-panel" id="searchPanel">
+      <div class="search-bar-inner">
+        <div class="search-input-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+          <input type="search" id="globalSearch" class="search-input" />
+        </div>
+        <button type="button" class="btn-secondary" id="searchClearBtn" style="height:36px"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Prominent Top Bar: Language/Translation + Currency RIGHT AT TOP -->
+  <div class="top-utility">
+    <div class="utility-controls">
+      <div class="lang-seg" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="ar">العربية</button>
+        <button type="button" class="lang-btn" data-lang="en">English</button>
+      </div>
+      <select class="currency-select-pill" id="topCurrencySelect" aria-label="Currency"></select>
+      <button type="button" class="btn-ghost" id="topSyncBtn"></button>
+    </div>
+    <div class="catalog-pulse" id="catalogPulse"></div>
+  </div>
+
+  <main class="container" id="appMain"></main>
+
+  <footer class="footer">
+    <div class="footer-inner" id="footerInner"></div>
+  </footer>
+
+  <!-- Game Detail Modal -->
+  <div class="modal-backdrop" id="gameModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="gameModalTitle"></h3>
+        <button type="button" class="close-btn" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="gameModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet narrow">
+      <div class="modal-header">
+        <h3 id="authModalTitle"></h3>
+        <button type="button" class="close-btn" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="authModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet medium">
+      <div class="modal-header">
+        <h3 id="settingsModalTitle"></h3>
+        <button type="button" class="close-btn" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="settingsModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
