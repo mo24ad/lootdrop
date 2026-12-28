@@ -103,9 +103,21 @@
     </div>
   </div>
 
+  <!-- Real Alert Modal (Email / Telegram) -->
+  <div class="modal-backdrop" id="alertModal" role="dialog" aria-modal="true">
+    <div class="modal-sheet narrow">
+      <div class="modal-header">
+        <h3 id="alertModalTitle"></h3>
+        <button type="button" class="close-btn" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="alertModalBody"></div>
+    </div>
+  </div>
+
   <div class="toast-container" id="toastContainer"></div>
 
   <script src="data.js"></script>
+  <script src="extras.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

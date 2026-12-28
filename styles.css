@@ -1138,3 +1138,484 @@ html[dir="ltr"] .switch input:checked + .switch-track::after { transform: transl
   .modal-backdrop { padding: 8px; align-items: flex-end; }
   .modal-sheet { max-height: 94vh; border-radius: 22px 22px 14px 14px; }
 }
+
+/* ==========================================================
+   v2 UPGRADE: Dedicated Game Page, Price Chart, Free Games,
+   Release Calendar, Real Alerts, Share Buttons & Filters
+   ========================================================== */
+
+/* Source/Verified vs Indicative Micro-badges */
+.src-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.src-badge.live { background: var(--save-bg); color: var(--save); }
+.src-badge.est  { background: var(--warn-bg); color: var(--warn); }
+.src-badge.dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.updated-meta {
+  font-size: 11px;
+  color: var(--ink-tertiary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Dedicated Independent Game Page (#/game/:id) */
+.game-page {
+  animation: fadeIn 0.22s var(--ease);
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.game-page-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.game-page-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: clamp(18px, 3vw, 28px);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 22px;
+}
+
+.gp-info h1 {
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+.gp-sub {
+  color: var(--ink-secondary);
+  font-size: 14px;
+  margin-top: 4px;
+}
+.gp-summary {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+/* Buy Now / Wait Verdict Banner */
+.verdict-card {
+  margin-top: 16px;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border: 1px solid var(--line);
+}
+.verdict-card.buy {
+  background: var(--save-bg);
+  border-color: rgba(10, 132, 66, 0.30);
+}
+.verdict-card.wait {
+  background: var(--warn-bg);
+  border-color: rgba(178, 94, 9, 0.30);
+}
+.verdict-label {
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.verdict-card.buy .verdict-label { color: var(--save); }
+.verdict-card.wait .verdict-label { color: var(--warn); }
+.verdict-sub {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+
+/* Key Stats Row on Game Page */
+.gp-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.gp-stat {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 11px 13px;
+}
+.gp-stat-label { font-size: 11px; color: var(--ink-secondary); }
+.gp-stat-val { font-size: 17px; font-weight: 800; margin-top: 2px; }
+.gp-stat-val.green { color: var(--save); }
+.gp-stat-note { font-size: 10.5px; color: var(--ink-tertiary); margin-top: 2px; }
+
+/* Side-by-side 5-Platform Price Grid */
+.gp-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: clamp(18px, 2.5vw, 24px);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+.gp-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.gp-panel-head h2 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.platform-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 12px;
+}
+.plat-price-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  position: relative;
+  transition: transform 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+.plat-price-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+.plat-price-card.cheapest {
+  background: var(--save-bg);
+  border-color: rgba(10, 132, 66, 0.38);
+}
+.plat-price-card.unavailable {
+  opacity: 0.52;
+}
+.plat-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.plat-card-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.plat-card-price {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.plat-price-card.cheapest .plat-card-price { color: var(--save); }
+.plat-card-old {
+  font-size: 12px;
+  color: var(--ink-tertiary);
+  text-decoration: line-through;
+  margin-inline-start: 6px;
+}
+.plat-card-link {
+  height: 32px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.16s var(--ease);
+}
+.plat-card-link:hover { background: var(--ink); color: var(--bg); }
+
+/* SVG Price History Chart */
+.chart-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding-top: 4px;
+}
+.chart-svg {
+  width: 100%;
+  min-width: 320px;
+  height: 220px;
+  display: block;
+}
+.chart-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.chart-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  margin-inline-end: 5px;
+}
+
+/* Share Buttons (WhatsApp / X / Copy) */
+.share-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.share-btn {
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  transition: all 0.16s var(--ease);
+}
+.share-btn:hover { transform: translateY(-1px); background: var(--surface-subtle); }
+.share-btn.wa { color: #0B8742; border-color: rgba(11, 135, 66, 0.30); background: var(--save-bg); }
+.share-btn.x  { color: var(--ink); }
+
+/* Free Games Cards */
+.free-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.free-card {
+  flex: 0 0 295px;
+  scroll-snap-align: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.free-grid .free-card { flex: unset; width: 100%; }
+.free-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.free-art {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, #16181F, #2A3248);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.free-art img { width: 100%; height: 100%; object-fit: cover; }
+.free-art-fallback {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+  padding: 16px;
+  opacity: 0.9;
+}
+.free-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+.free-title { font-size: 15.5px; font-weight: 700; }
+.free-note { font-size: 12px; color: var(--ink-secondary); line-height: 1.5; }
+.free-expiry {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--warn);
+  background: var(--warn-bg);
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+}
+.free-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Release Calendar */
+.calendar-month { margin-bottom: 26px; }
+.calendar-month-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+.cal-card {
+  flex: 0 0 280px;
+  scroll-snap-align: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  box-shadow: var(--shadow-sm);
+}
+.calendar-grid .cal-card { flex: unset; width: 100%; }
+.cal-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cal-date-pill {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.cal-title { font-size: 15px; font-weight: 700; }
+.cal-desc { font-size: 12px; color: var(--ink-secondary); line-height: 1.5; }
+.cal-plats { display: flex; flex-wrap: wrap; gap: 5px; }
+.cal-plat-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+}
+
+/* Enhanced Filter Bar (Platform, Genre, Price Range, Discount %) */
+.filter-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+.filter-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin-bottom: 4px;
+}
+.filter-field select,
+.filter-field input {
+  width: 100%;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-subtle);
+  padding: 0 11px;
+  font-size: 12.5px;
+  outline: none;
+}
+
+/* Channel selector in Real Alert Modal */
+.channel-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.channel-card {
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: var(--surface);
+  transition: all 0.16s var(--ease);
+}
+.channel-card.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.alert-item-row {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Responsive tweaks for new views */
+@media (max-width: 860px) {
+  .game-page-hero { grid-template-columns: 1fr; }
+  .gp-stats-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .gp-stats-row { grid-template-columns: 1fr; }
+  .free-card { flex: 0 0 82vw; }
+  .cal-card { flex: 0 0 80vw; }
+  .platform-grid-5 { grid-template-columns: 1fr; }
+}

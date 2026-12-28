@@ -1,0 +1,1421 @@
+{
+  "updatedAt": "2026-12-28T23:43:39Z",
+  "currency": "SAR",
+  "sources": {
+    "steamSA": 40,
+    "cheapshark": 21,
+    "epicFree": 1,
+    "rawg": 0
+  },
+  "games": {
+    "elden-ring": {
+      "steamAppID": 1245620,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "236717",
+      "historicalLowSAR": 112.31,
+      "historicalLowUSD": 29.95,
+      "historicalLowDate": "2025-07-01",
+      "steam": {
+        "price": 161.85,
+        "original": 249.0,
+        "discount": 35,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/1245620/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 127.12,
+        "originalSAR": 224.96,
+        "priceUSD": 33.9,
+        "discount": 43,
+        "storeID": "23",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=0yH%2B27fnkwwPMEtLKiv52IGhamBesRW%2F9Ictx3%2B%2B2t0%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 161.85
+        },
+        {
+          "d": "2026-12-28",
+          "p": 161.85
+        }
+      ]
+    },
+    "cyberpunk-2077": {
+      "steamAppID": 1091500,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "202350",
+      "historicalLowSAR": 67.46,
+      "historicalLowUSD": 17.99,
+      "historicalLowDate": "2026-06-17",
+      "steam": {
+        "price": 68.7,
+        "original": 229.0,
+        "discount": 70,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/1091500/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 67.46,
+        "originalSAR": 224.96,
+        "priceUSD": 17.99,
+        "discount": 70,
+        "storeID": "7",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=KTOzm9HzGL%2FECX6QwgAdbEdqnw8fAWGTIfrly4J9Cfg%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 68.7
+        },
+        {
+          "d": "2026-12-28",
+          "p": 68.7
+        }
+      ]
+    },
+    "gow-ragnarok": {
+      "steamAppID": 2322010,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "287450",
+      "historicalLowSAR": 110.51,
+      "historicalLowUSD": 29.47,
+      "historicalLowDate": "2026-12-22",
+      "steam": {
+        "price": 155.4,
+        "original": 259.0,
+        "discount": 40,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/2322010/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 119.18,
+        "originalSAR": 224.96,
+        "priceUSD": 31.78,
+        "discount": 47,
+        "storeID": "23",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=m0pVRpm3vhvfax09zsKbSAjpDRTXpWZCbEn%2B5s9LqsE%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 155.4
+        },
+        {
+          "d": "2026-12-28",
+          "p": 155.4
+        }
+      ]
+    },
+    "forza-horizon-5": {
+      "steamAppID": 1551360,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "233750",
+      "historicalLowSAR": 89.96,
+      "historicalLowUSD": 23.99,
+      "historicalLowDate": "2026-08-25",
+      "steam": {
+        "price": 99.6,
+        "original": 249.0,
+        "discount": 60,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/1551360/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 89.96,
+        "originalSAR": 224.96,
+        "priceUSD": 23.99,
+        "discount": 60,
+        "storeID": "1",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=VB7MbqaKk%2FPfkXuonBBMwm4d3FhzwIB1B2Ifto9tRi8%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 99.6
+        },
+        {
+          "d": "2026-12-28",
+          "p": 99.6
+        }
+      ]
+    },
+    "rdr2": {
+      "steamAppID": 1174180,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "206516",
+      "historicalLowSAR": 44.85,
+      "historicalLowUSD": 11.96,
+      "historicalLowDate": "2026-12-01",
+      "steam": {
+        "price": 57.25,
+        "original": 229.0,
+        "discount": 75,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/1174180/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 48.9,
+        "originalSAR": 224.96,
+        "priceUSD": 13.04,
+        "discount": 78,
+        "storeID": "23",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=HSOeP5tBDY0pqLD5iNdyKrR0pjko1oLC3oihJ%2FaJ438%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 57.25
+        },
+        {
+          "d": "2026-12-28",
+          "p": 57.25
+        }
+      ]
+    },
+    "witcher-3": {
+      "steamAppID": 292030,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "332562",
+      "historicalLowSAR": 26.59,
+      "historicalLowUSD": 7.09,
+      "historicalLowDate": "2019-12-26",
+      "steam": {
+        "price": 59.6,
+        "original": 149.0,
+        "discount": 60,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/292030/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 74.96,
+        "originalSAR": 187.46,
+        "priceUSD": 19.99,
+        "discount": 60,
+        "storeID": "7",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=OR%2BVz0QIAULaNU5tjUdvoTs3iqGm6lodrS%2BXzXvxPXg%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 59.6
+        },
+        {
+          "d": "2026-12-28",
+          "p": 59.6
+        }
+      ]
+    },
+    "baldurs-gate-3": {
+      "steamAppID": 1086940,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "202278",
+      "historicalLowSAR": 146.21,
+      "historicalLowUSD": 38.99,
+      "historicalLowDate": "2026-12-17",
+      "steam": {
+        "price": 148.85,
+        "original": 229.0,
+        "discount": 35,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/1086940/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 146.21,
+        "originalSAR": 224.96,
+        "priceUSD": 38.99,
+        "discount": 35,
+        "storeID": "7",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=KR6JzYIE5jQz4X%2FqfqZL7uqeWAALnY%2Beipr2lwHIFGI%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 148.85
+        },
+        {
+          "d": "2026-12-28",
+          "p": 148.85
+        }
+      ]
+    },
+    "gta-v": {
+      "steamAppID": 271590,
+      "updatedAt": null,
+      "cheapsharkID": null,
+      "historicalLowSAR": null,
+      "historicalLowUSD": null,
+      "historicalLowDate": null,
+      "history": []
+    },
+    "black-myth-wukong": {
+      "steamAppID": 2358720,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "287845",
+      "historicalLowSAR": 157.46,
+      "historicalLowUSD": 41.99,
+      "historicalLowDate": "2026-08-11",
+      "steam": {
+        "price": 160.3,
+        "original": 229.0,
+        "discount": 30,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/2358720/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 157.46,
+        "originalSAR": 224.96,
+        "priceUSD": 41.99,
+        "discount": 30,
+        "storeID": "25",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=tcLBQNpEx2ApFt1IyUeZXXK68DK5ZCiVK2U79Hp82jE%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 160.3
+        },
+        {
+          "d": "2026-12-28",
+          "p": 160.3
+        }
+      ]
+    },
+    "hogwarts-legacy": {
+      "steamAppID": 990080,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "249998",
+      "historicalLowSAR": 17.85,
+      "historicalLowUSD": 4.76,
+      "historicalLowDate": "2026-11-25",
+      "steam": {
+        "price": 22.4,
+        "original": 224.0,
+        "discount": 90,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/990080/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 18.6,
+        "originalSAR": 224.96,
+        "priceUSD": 4.96,
+        "discount": 92,
+        "storeID": "23",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=gp5D%2B6fuDZv3%2BuTyGi0DtMIwlNiMlcsK519E%2Bpa7DEA%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 22.4
+        },
+        {
+          "d": "2026-12-28",
+          "p": 22.4
+        }
+      ]
+    },
+    "hades-ii": {
+      "steamAppID": 1145350,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "285827",
+      "historicalLowSAR": 36.89,
+      "historicalLowUSD": 17.99,
+      "historicalLowDate": "2026-12-28",
+      "steam": {
+        "price": 36.89,
+        "original": 61.49,
+        "discount": 40,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/1145350/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 67.46,
+        "originalSAR": 112.46,
+        "priceUSD": 17.99,
+        "discount": 40,
+        "storeID": "1",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=bvpO%2FWkluJf8hKbYUbwauDKGpNUvoJOSBDiJNUP2Jf0%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 36.89
+        },
+        {
+          "d": "2026-12-28",
+          "p": 36.89
+        }
+      ]
+    },
+    "hollow-knight": {
+      "steamAppID": 367520,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "165363",
+      "historicalLowSAR": 11.21,
+      "historicalLowUSD": 2.99,
+      "historicalLowDate": "2024-04-11",
+      "steam": {
+        "price": 16.47,
+        "original": 32.95,
+        "discount": 50,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/367520/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 28.09,
+        "originalSAR": 56.21,
+        "priceUSD": 7.49,
+        "discount": 50,
+        "storeID": "7",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=HbFcJnIgpBCSwS4Qb%2B7mXtKwv8%2BMkRyOmH6v3Rng4Gw%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 16.47
+        },
+        {
+          "d": "2026-12-28",
+          "p": 16.47
+        }
+      ]
+    },
+    "stardew-valley": {
+      "steamAppID": 413150,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "150036",
+      "historicalLowSAR": 22.46,
+      "historicalLowUSD": 5.99,
+      "historicalLowDate": "2019-12-26",
+      "steam": {
+        "price": 28.2,
+        "original": 47.0,
+        "discount": 40,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/413150/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 33.71,
+        "originalSAR": 56.21,
+        "priceUSD": 8.99,
+        "discount": 40,
+        "storeID": "1",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=nnV4CAy%2FSNFdauueGk5i77t%2B8%2F1DlMAY567iPs2l654%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 28.2
+        },
+        {
+          "d": "2026-12-28",
+          "p": 28.2
+        }
+      ]
+    },
+    "re4-remake": {
+      "steamAppID": 2050650,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "106762",
+      "historicalLowSAR": 18.71,
+      "historicalLowUSD": 4.99,
+      "historicalLowDate": "2020-06-08",
+      "steam": {
+        "price": 32.8,
+        "original": 131.22,
+        "discount": 75,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/2050650/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 33.64,
+        "originalSAR": 149.96,
+        "priceUSD": 8.97,
+        "discount": 78,
+        "storeID": "23",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=gLGZjB6hYjCqPEobA3qtjniJHmJRbdUttdZgnqD2Wag%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 32.8
+        },
+        {
+          "d": "2026-12-28",
+          "p": 32.8
+        }
+      ]
+    },
+    "mh-wilds": {
+      "steamAppID": 2246340,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "287215",
+      "historicalLowSAR": 62.96,
+      "historicalLowUSD": 16.79,
+      "historicalLowDate": "2026-09-21",
+      "steam": {
+        "price": 111.75,
+        "original": 149.0,
+        "discount": 25,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/2246340/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 101.06,
+        "originalSAR": 262.46,
+        "priceUSD": 26.95,
+        "discount": 61,
+        "storeID": "23",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=Cn7SvF4iYbAyT4AptRUPDOA6k1n9SRc1lrrFeFsbfUM%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 111.75
+        },
+        {
+          "d": "2026-12-28",
+          "p": 111.75
+        }
+      ]
+    },
+    "sekiro": {
+      "steamAppID": 814380,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "222286",
+      "historicalLowSAR": 112.46,
+      "historicalLowUSD": 29.99,
+      "historicalLowDate": "2021-06-24",
+      "steam": {
+        "price": 114.5,
+        "original": 229.0,
+        "discount": 50,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/814380/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 112.46,
+        "originalSAR": 224.96,
+        "priceUSD": 29.99,
+        "discount": 50,
+        "storeID": "1",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=Hry4PjzwGVs%2FN4gV6%2FWbQ0CJAgWSzZ%2BhpFCb2APxQoA%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 114.5
+        },
+        {
+          "d": "2026-12-28",
+          "p": 114.5
+        }
+      ]
+    },
+    "dark-souls-3": {
+      "steamAppID": 374320,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "144565",
+      "historicalLowSAR": 33.71,
+      "historicalLowUSD": 8.99,
+      "historicalLowDate": "2020-04-16",
+      "steam": {
+        "price": 299.0,
+        "original": 299.0,
+        "discount": 0,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/374320/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 131.21,
+        "originalSAR": 224.96,
+        "priceUSD": 34.99,
+        "discount": 42,
+        "storeID": "23",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=91my7hI%2FaXhLB%2BegAgWSnARkp0raYaTxu1XWR7q84%2B0%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 299.0
+        },
+        {
+          "d": "2026-12-28",
+          "p": 299.0
+        }
+      ]
+    },
+    "spiderman-2": {
+      "steamAppID": 2651280,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "294621",
+      "historicalLowSAR": 123.45,
+      "historicalLowUSD": 32.92,
+      "historicalLowDate": "2026-12-22",
+      "steam": {
+        "price": 173.53,
+        "original": 259.0,
+        "discount": 33,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/2651280/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 133.42,
+        "originalSAR": 224.96,
+        "priceUSD": 35.58,
+        "discount": 41,
+        "storeID": "23",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=dhIYPfEPEWv9f1MkK3Uao7hUteZXoLHfD7wugZpCYJg%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 173.53
+        },
+        {
+          "d": "2026-12-28",
+          "p": 173.53
+        }
+      ]
+    },
+    "tlou-part-1": {
+      "steamAppID": 1888930,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "254429",
+      "historicalLowSAR": 86.03,
+      "historicalLowUSD": 22.94,
+      "historicalLowDate": "2024-12-19",
+      "steam": {
+        "price": 129.5,
+        "original": 259.0,
+        "discount": 50,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/1888930/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 96.68,
+        "originalSAR": 224.96,
+        "priceUSD": 25.78,
+        "discount": 57,
+        "storeID": "23",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=3C6yGDbxhStnxW4pZqJuMT4k4Zgq9N1QbuExvd9oKT4%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 129.5
+        },
+        {
+          "d": "2026-12-28",
+          "p": 129.5
+        }
+      ]
+    },
+    "ghost-of-tsushima": {
+      "steamAppID": 2215430,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "283424",
+      "historicalLowSAR": 92.1,
+      "historicalLowUSD": 24.56,
+      "historicalLowDate": "2026-12-22",
+      "steam": {
+        "price": 129.5,
+        "original": 259.0,
+        "discount": 50,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/2215430/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 95.92,
+        "originalSAR": 224.96,
+        "priceUSD": 25.58,
+        "discount": 57,
+        "storeID": "23",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=4GdxkrhL7gLnWFiz4bQiuzixx1n294fGWp6bGTBv%2BVQ%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 129.5
+        },
+        {
+          "d": "2026-12-28",
+          "p": 129.5
+        }
+      ]
+    },
+    "horizon-fw": {
+      "steamAppID": 2420110,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "275464",
+      "historicalLowSAR": 92.1,
+      "historicalLowUSD": 24.56,
+      "historicalLowDate": "2026-12-22",
+      "cheapsharkBest": {
+        "priceSAR": 94.46,
+        "originalSAR": 224.96,
+        "priceUSD": 25.19,
+        "discount": 58,
+        "storeID": "21",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=RUGbcrreOk%2BdoVjsJljPY%2Bp8EmcCJayVIHV%2F%2Bsm8ias%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-28",
+          "p": 94.46
+        }
+      ]
+    },
+    "starfield": {
+      "steamAppID": 1716740,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": "263850",
+      "historicalLowSAR": 77.81,
+      "historicalLowUSD": 20.75,
+      "historicalLowDate": "2026-12-17",
+      "steam": {
+        "price": 99.5,
+        "original": 199.0,
+        "discount": 50,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/1716740/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "cheapsharkBest": {
+        "priceSAR": 77.81,
+        "originalSAR": 187.46,
+        "priceUSD": 20.75,
+        "discount": 58,
+        "storeID": "3",
+        "dealURL": "https://www.cheapshark.com/redirect?dealID=ZlbrhOZ2lvRpiEPAlmroMk5MoWPd0zL7sASQpk39aJ4%3D",
+        "source": "CheapShark",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 99.5
+        },
+        {
+          "d": "2026-12-28",
+          "p": 99.5
+        }
+      ]
+    },
+    "halo-infinite": {
+      "steamAppID": 1240440,
+      "updatedAt": null,
+      "cheapsharkID": null,
+      "historicalLowSAR": null,
+      "historicalLowUSD": null,
+      "historicalLowDate": null,
+      "history": []
+    },
+    "it-takes-two": {
+      "steamAppID": 1426210,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 29.8,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 29.8,
+        "original": 149.0,
+        "discount": 80,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/1426210/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 29.8
+        },
+        {
+          "d": "2026-12-28",
+          "p": 29.8
+        }
+      ]
+    },
+    "split-fiction": {
+      "steamAppID": 2001120,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 113.4,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 113.4,
+        "original": 189.0,
+        "discount": 40,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/2001120/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 113.4
+        },
+        {
+          "d": "2026-12-28",
+          "p": 113.4
+        }
+      ]
+    },
+    "doom-dark-ages": {
+      "steamAppID": 3017860,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 99.5,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 99.5,
+        "original": 199.0,
+        "discount": 50,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/3017860/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 99.5
+        },
+        {
+          "d": "2026-12-28",
+          "p": 99.5
+        }
+      ]
+    },
+    "expedition-33": {
+      "steamAppID": 1903340,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 118.3,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 118.3,
+        "original": 169.0,
+        "discount": 30,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/1903340/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 118.3
+        },
+        {
+          "d": "2026-12-28",
+          "p": 118.3
+        }
+      ]
+    },
+    "kcd2": {
+      "steamAppID": 1771300,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 67.2,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 67.2,
+        "original": 224.0,
+        "discount": 70,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/1771300/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 67.2
+        },
+        {
+          "d": "2026-12-28",
+          "p": 67.2
+        }
+      ]
+    },
+    "tekken-8": {
+      "steamAppID": 1778820,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 78.75,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 78.75,
+        "original": 131.25,
+        "discount": 40,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/1778820/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 78.75
+        },
+        {
+          "d": "2026-12-28",
+          "p": 78.75
+        }
+      ]
+    },
+    "street-fighter-6": {
+      "steamAppID": 1364780,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 65.0,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 65.0,
+        "original": 130.0,
+        "discount": 50,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/1364780/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 65.0
+        },
+        {
+          "d": "2026-12-28",
+          "p": 65.0
+        }
+      ]
+    },
+    "persona-5-royal": {
+      "steamAppID": 1687950,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 75.0,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 75.0,
+        "original": 250.0,
+        "discount": 70,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/1687950/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 75.0
+        },
+        {
+          "d": "2026-12-28",
+          "p": 75.0
+        }
+      ]
+    },
+    "metaphor": {
+      "steamAppID": 2679460,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 120.0,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 120.0,
+        "original": 150.0,
+        "discount": 20,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/2679460/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 120.0
+        },
+        {
+          "d": "2026-12-28",
+          "p": 120.0
+        }
+      ]
+    },
+    "no-mans-sky": {
+      "steamAppID": 275850,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 45.98,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 45.98,
+        "original": 114.95,
+        "discount": 60,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/275850/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 45.98
+        },
+        {
+          "d": "2026-12-28",
+          "p": 45.98
+        }
+      ]
+    },
+    "terraria": {
+      "steamAppID": 105600,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 11.24,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 11.24,
+        "original": 22.49,
+        "discount": 50,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/105600/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 11.24
+        },
+        {
+          "d": "2026-12-28",
+          "p": 11.24
+        }
+      ]
+    },
+    "cuphead": {
+      "steamAppID": 268910,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 39.2,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 39.2,
+        "original": 56.0,
+        "discount": 30,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/268910/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 39.2
+        },
+        {
+          "d": "2026-12-28",
+          "p": 39.2
+        }
+      ]
+    },
+    "celeste": {
+      "steamAppID": 504230,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 11.74,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 11.74,
+        "original": 46.99,
+        "discount": 75,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/504230/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 11.74
+        },
+        {
+          "d": "2026-12-28",
+          "p": 11.74
+        }
+      ]
+    },
+    "factorio": {
+      "steamAppID": 427520,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 120.0,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 120.0,
+        "original": 120.0,
+        "discount": 0,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/427520/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 120.0
+        },
+        {
+          "d": "2026-12-28",
+          "p": 120.0
+        }
+      ]
+    },
+    "balatro": {
+      "steamAppID": 2379780,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 26.36,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 26.36,
+        "original": 32.95,
+        "discount": 20,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/2379780/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 26.36
+        },
+        {
+          "d": "2026-12-28",
+          "p": 26.36
+        }
+      ]
+    },
+    "subnautica": {
+      "steamAppID": 264710,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 32.12,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 32.12,
+        "original": 128.49,
+        "discount": 75,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/264710/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 32.12
+        },
+        {
+          "d": "2026-12-28",
+          "p": 32.12
+        }
+      ]
+    },
+    "fc-25": {
+      "steamAppID": 2669320,
+      "updatedAt": null,
+      "cheapsharkID": null,
+      "historicalLowSAR": null,
+      "historicalLowUSD": null,
+      "historicalLowDate": null,
+      "history": []
+    },
+    "silksong": {
+      "steamAppID": 1030300,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 30.71,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 30.71,
+        "original": 40.95,
+        "discount": 25,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/1030300/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 30.71
+        },
+        {
+          "d": "2026-12-28",
+          "p": 30.71
+        }
+      ]
+    },
+    "hades": {
+      "steamAppID": 1145360,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 12.87,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 12.87,
+        "original": 51.49,
+        "discount": 75,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/1145360/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 12.87
+        },
+        {
+          "d": "2026-12-28",
+          "p": 12.87
+        }
+      ]
+    },
+    "diablo-iv": {
+      "steamAppID": 2344520,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 113.09,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 113.09,
+        "original": 188.49,
+        "discount": 40,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/2344520/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 113.09
+        },
+        {
+          "d": "2026-12-28",
+          "p": 113.09
+        }
+      ]
+    },
+    "ac-shadows": {
+      "steamAppID": 3159330,
+      "updatedAt": "2026-12-28T23:43:39Z",
+      "cheapsharkID": null,
+      "historicalLowSAR": 107.6,
+      "historicalLowUSD": null,
+      "historicalLowDate": "2026-12-24",
+      "steam": {
+        "price": 107.6,
+        "original": 269.0,
+        "discount": 60,
+        "currency": "SAR",
+        "source": "Steam SA",
+        "url": "https://store.steampowered.com/app/3159330/",
+        "verified": true,
+        "updatedAt": "2026-12-28T23:43:39Z"
+      },
+      "history": [
+        {
+          "d": "2026-12-24",
+          "p": 107.6
+        },
+        {
+          "d": "2026-12-28",
+          "p": 107.6
+        }
+      ]
+    }
+  },
+  "epicFree": [
+    {
+      "id": "epic-a531d855e14041518358f2d1f743adde",
+      "title": "Alien: Isolation",
+      "platform": "epic",
+      "platformLabel": "Epic Games",
+      "status": "active",
+      "startDate": "2026-12-28T16:00:00.000Z",
+      "endDate": "2026-12-29T16:00:00.000Z",
+      "image": "https://cdn1.epicgames.com/df37f065c3f14eadbf011177396e2966/offer/EGS_AlienIsolation_CreativeAssembly_S5-1920x1080-1cf3b9a86adcefeebf903451b1b3fb49.jpg",
+      "url": "https://store.epicgames.com/en-US/p/alien-isolation",
+      "originalValueSAR": null,
+      "source": "Epic Games API",
+      "verified": true
+    }
+  ],
+  "rawgUpcoming": []
+}
