@@ -1,0 +1,9 @@
+# Never commit user contact data or secret keys to the public repository
+alerts.json
+.env
+.env.*
+*.pem
+*.key
+.dev.vars
+node_modules/
+.wrangler/

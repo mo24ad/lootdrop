@@ -146,9 +146,15 @@
       setArabic: "الألعاب الداعمة للعربية فقط", setArabicDesc: "تصفية القوائم لإظهار التعريب الرسمي فقط",
       setDrop: "إشعارات المتصفح", setDropDesc: "تنبيه فوري داخل المتصفح عند نزول السعر",
       setWorker: "رابط خدمة التنبيهات (Worker URL)",
-      setWorkerDesc: "اختياري — لإرسال إيميل وتيليجرام حقيقيين تلقائياً (worker/alert-worker.js)",
-      setTgToken: "توكن بوت تيليجرام (اختياري للاختبار الفوري)",
-      setTgTokenDesc: "يُحفظ محلياً في متصفحك فقط لاختبار إرسال رسائل تيليجرام مباشرة",
+      setWorkerDesc: "اختياري — لإرسال إيميل وتيليجرام حقيقيين تلقائياً (المفاتيح السرية تبقى في الخادم فقط)",
+      privacyBtn: "الأمان والخصوصية",
+      privacyTitle: "الأمان وحماية بياناتك في LootDrop",
+      privacyBody: `
+        <div class="setting-card" style="margin-bottom:14px">
+          <div class="setting-row"><div><div class="setting-label">1. تخزين محلي آمن بدون خادم تتبّع</div><div class="setting-desc">إيميلك وألعابك المحفوظة وتنبيهاتك تبقى داخل متصفحك فقط (localStorage) ولا تُرسل لأي طرف ثالث ولا تُحفظ في مستودع GitHub العام.</div></div></div>
+          <div class="setting-row"><div><div class="setting-label">2. اتصال مشفّر بالكامل (HTTPS)</div><div class="setting-desc">جميع صفحات الموقع وطلبات الأسعار تعمل عبر بروتوكول HTTPS المشفّر.</div></div></div>
+          <div class="setting-row"><div><div class="setting-label">3. بدون كلمات مرور أو مفاتيح سرية في المتصفح</div><div class="setting-desc">كود الموقع العام لا يحتوي على أي مفاتيح API؛ وعند ربط Worker للتنبيهات تبقى المفاتيح داخل Cloudflare Secrets فقط مع تأكيد اشتراك مزدوج (Double Opt-In) ورابط إلغاء فوري.</div></div></div>
+        </div>`,
       setExport: "تصدير قائمة المفضلة والتنبيهات (JSON)", setExportBtn: "تصدير",
       setReset: "إعادة ضبط البيانات", setResetBtn: "إعادة ضبط",
       authLogin: "تسجيل الدخول", authSignup: "إنشاء حساب", authGoogle: "المتابعة باستخدام Google",
@@ -294,9 +300,15 @@
       setArabic: "Arabic-supported games only", setArabicDesc: "Show only games with Arabic localization",
       setDrop: "Browser notifications", setDropDesc: "Instant browser alert when a watched game drops",
       setWorker: "Alert Worker URL (optional)",
-      setWorkerDesc: "For real 24/7 Email & Telegram delivery (worker/alert-worker.js)",
-      setTgToken: "Telegram Bot Token (optional for direct test)",
-      setTgTokenDesc: "Stored locally only to test sending real Telegram messages",
+      setWorkerDesc: "For real 24/7 Email & Telegram delivery (secrets stay server-side only)",
+      privacyBtn: "Security & Privacy",
+      privacyTitle: "Security & Privacy on LootDrop",
+      privacyBody: `
+        <div class="setting-card" style="margin-bottom:14px">
+          <div class="setting-row"><div><div class="setting-label">1. Local-First Storage</div><div class="setting-desc">Your email, saved games, and alerts stay strictly in your browser (localStorage) and are never uploaded to our public GitHub repo or third-party trackers.</div></div></div>
+          <div class="setting-row"><div><div class="setting-label">2. Encrypted Transport (HTTPS)</div><div class="setting-desc">All pages and price requests are served over HTTPS.</div></div></div>
+          <div class="setting-row"><div><div class="setting-label">3. Zero Browser Secrets & Double Opt-In</div><div class="setting-desc">No secret API tokens live in client JS. When using the Alert Worker, tokens stay in Cloudflare Secrets with signed Double Opt-In and one-click unsubscribe.</div></div></div>
+        </div>`,
       setExport: "Export Saved & Alerts (JSON)", setExportBtn: "Export",
       setReset: "Reset Local Data", setResetBtn: "Reset",
       authLogin: "Sign In", authSignup: "Create Account", authGoogle: "Continue with Google",
@@ -327,7 +339,6 @@
       arabicOnly: false,
       notifyDrop: true,
       workerUrl: "",
-      tgBotToken: "",
     },
   };
 
@@ -751,9 +762,15 @@
     }
 
     document.getElementById("footerInner").innerHTML = `
-      <div><strong style="color:var(--ink)">${tr.footerLeft}</strong><p style="margin-top:3px">PlayStation · Nintendo Switch 2 · Nintendo Switch · Steam · Xbox · Epic Games</p></div>
+      <div>
+        <strong style="color:var(--ink)">${tr.footerLeft}</strong>
+        <p style="margin-top:3px">PlayStation · Nintendo Switch 2 · Nintendo Switch · Steam · Xbox · Epic Games</p>
+        <button type="button" class="btn-ghost" id="footerPrivacyBtn" style="padding:0;height:auto;margin-top:5px">${tr.privacyBtn}</button>
+      </div>
       <div style="max-width:540px">${tr.footerRight}</div>
     `;
+    const fpb = document.getElementById("footerPrivacyBtn");
+    if (fpb) fpb.addEventListener("click", openPrivacyModal);
   }
 
   // ==================== BILINGUAL FUZZY SEARCH ====================
@@ -1640,29 +1657,18 @@
       const link = getGameUrl(g.id);
       const msg = `🔔 LootDrop — تنبيه نزول سعر!\nاللعبة: ${g.title}\nالسعر القديم: ${oldP} ر.س\nالسعر الجديد: ${newP} ر.س\nالرابط: ${link}`;
 
-      // 1. Direct real Telegram delivery if user saved a Bot Token & Chat ID
-      if (alertChannel === "telegram" && state.settings.tgBotToken && contact) {
-        try {
-          const res = await fetch(`https://api.telegram.org/bot${state.settings.tgBotToken}/sendMessage`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ chat_id: contact, text: msg }),
-          });
-          if (res.ok) { showToast(isAr() ? "تم إرسال رسالة تيليجرام حقيقية الآن!" : "Real Telegram alert sent!"); return; }
-        } catch {}
-      }
-      // 2. Worker endpoint delivery if configured
+      // 1. Worker endpoint delivery if configured (tokens remain server-side only)
       if (state.settings.workerUrl && contact) {
         try {
-          const res = await fetch(`${state.settings.workerUrl.replace(/\/$/, "")}/notify`, {
+          const res = await fetch(`${state.settings.workerUrl.replace(/\/$/, "")}/subscribe`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ title: g.title, oldPriceSAR: oldP, newPriceSAR: newP, channel: alertChannel, contact, gameUrl: link }),
+            body: JSON.stringify({ gameId: g.id, title: g.title, channel: alertChannel, contact, targetPriceSAR: targetSAR, currentPriceSAR: best.price, gameUrl: link }),
           });
-          if (res.ok) { showToast(isAr() ? "تم إرسال التنبيه عبر الخادم!" : "Alert dispatched via Worker!"); return; }
+          if (res.ok) { showToast(isAr() ? "تم إرسال رسالة تأكيد (Double Opt-In) عبر الخادم!" : "Verification alert sent via Worker!"); return; }
         } catch {}
       }
-      // 3. Fallback: mailto draft for email OR browser notification + clipboard copy
+      // 2. Safe local fallback: mailto draft for email OR browser notification + clipboard copy
       if (alertChannel === "email" && contact) {
         window.open(`mailto:${encodeURIComponent(contact)}?subject=${encodeURIComponent(`LootDrop: ${g.title}`)}&body=${encodeURIComponent(msg)}`, "_blank");
       } else if (navigator.clipboard) {
@@ -1671,7 +1677,7 @@
       if ("Notification" in window && Notification.permission === "granted") {
         new Notification("LootDrop Test Alert", { body: `${g.title}: ${oldP} → ${newP} SAR` });
       }
-      showToast(isAr() ? "تم تجهيز ونسخ نص التنبيه (أضف توكن تيليجرام أو Worker للإرسال التلقائي)." : "Test alert prepared & copied (add Bot Token or Worker for auto-send).");
+      showToast(isAr() ? "تم تجهيز ونسخ نص التنبيه محلياً بأمان." : "Test alert prepared & copied safely locally.");
     });
 
     const del = document.getElementById("alDelBtn");
@@ -1725,10 +1731,10 @@
         <div class="setting-row"><div><div class="setting-label">${tr.setDrop}</div><div class="setting-desc">${tr.setDropDesc}</div></div><label class="switch"><input type="checkbox" id="setDrop" ${s.notifyDrop ? "checked" : ""} /><span class="switch-track"></span></label></div>
       </div>
       <div class="setting-card" style="padding:13px 15px;margin-bottom:14px">
-        <div class="field"><label>${tr.setWorker}</label><input id="setWorker" dir="ltr" placeholder="https://lootdrop-alerts.workers.dev" value="${esc(s.workerUrl || "")}" /><div class="setting-desc" style="margin-top:3px">${tr.setWorkerDesc}</div></div>
-        <div class="field" style="margin-bottom:0"><label>${tr.setTgToken}</label><input id="setTgToken" type="password" dir="ltr" placeholder="123456:ABC-DEF..." value="${esc(s.tgBotToken || "")}" /><div class="setting-desc" style="margin-top:3px">${tr.setTgTokenDesc}</div></div>
+        <div class="field" style="margin-bottom:0"><label>${tr.setWorker}</label><input id="setWorker" dir="ltr" placeholder="https://lootdrop-alerts.workers.dev" value="${esc(s.workerUrl || "")}" /><div class="setting-desc" style="margin-top:3px">${tr.setWorkerDesc}</div></div>
       </div>
       <div class="setting-card">
+        <div class="setting-row"><div><div class="setting-label">${tr.privacyBtn}</div></div><button type="button" class="btn-secondary" id="setPrivacyBtn" style="height:32px">${tr.privacyBtn}</button></div>
         <div class="setting-row"><div><div class="setting-label">${tr.setExport}</div></div><button type="button" class="btn-secondary" id="setExportBtn" style="height:32px">${tr.setExportBtn}</button></div>
         <div class="setting-row"><div><div class="setting-label">${tr.setReset}</div></div><button type="button" class="btn-secondary" id="setResetBtn" style="height:32px;color:var(--like)">${tr.setResetBtn}</button></div>
       </div>
@@ -1741,12 +1747,31 @@
     document.getElementById("setArOnly").addEventListener("change", (e) => { state.settings.arabicOnly = e.target.checked; saveState(); renderMain(); });
     document.getElementById("setDrop").addEventListener("change", (e) => { state.settings.notifyDrop = e.target.checked; saveState(); });
     document.getElementById("setWorker").addEventListener("change", (e) => { state.settings.workerUrl = e.target.value.trim(); saveState(); });
-    document.getElementById("setTgToken").addEventListener("change", (e) => { state.settings.tgBotToken = e.target.value.trim(); saveState(); });
+    document.getElementById("setPrivacyBtn").addEventListener("click", () => { closeAllModals(); openPrivacyModal(); });
     document.getElementById("setExportBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify({ user: state.user, saved: state.saved, likes: state.likes, alerts: state.alerts, upcomingWatch: state.upcomingWatch }, null, 2)], { type: "application/json" });
       const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = "lootdrop-watchlist.json"; a.click(); URL.revokeObjectURL(u);
     });
     document.getElementById("setResetBtn").addEventListener("click", () => { localStorage.removeItem(STORAGE_KEY); state = structuredClone(DEFAULT_STATE); closeAllModals(); renderMain(); });
+  }
+
+  function openPrivacyModal() {
+    const tr = t();
+    document.getElementById("settingsModalTitle").textContent = tr.privacyTitle;
+    const body = document.getElementById("settingsModalBody");
+    body.innerHTML = `
+      ${tr.privacyBody}
+      <button type="button" class="btn-secondary" style="width:100%;color:var(--like)" id="privWipeBtn">${tr.setReset}</button>
+    `;
+    document.getElementById("settingsModal").classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("privWipeBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULT_STATE);
+      closeAllModals();
+      renderMain();
+      showToast(isAr() ? "تم مسح جميع بياناتك المحلية بنجاح" : "All local data wiped");
+    });
   }
 
   function closeAllModals() {
