@@ -379,8 +379,12 @@
     }
   }
 
+  function clone(o) {
+    return typeof structuredClone === "function" ? structuredClone(o) : JSON.parse(JSON.stringify(o));
+  }
+
   let state = loadState();
-  let games = structuredClone(window.GAMES_DATA);
+  let games = clone(window.GAMES_DATA || []);
   let liveData = null; // loaded from live-data.json
   let epicFreeGames = [];
   let rawgUpcoming = [];
