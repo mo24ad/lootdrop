@@ -130,7 +130,7 @@
       alertSavedMsg: "تم حفظ التنبيه وإضافته لصفحة متابعة الأسعار",
       alertHintLocal: "للإرسال التلقائي 24/7 بدون إبقاء الصفحة مفتوحة: أضف رابط Worker أو أسرار GitHub Actions من الإعدادات.",
       savedTitle: "قائمتي المحفوظة",
-      savedSubLocal: "محفوظة محلياً — يمكنك الدخول بحساب Google لإدارتها بسهولة.",
+      savedSubLocal: "محفوظة تلقائياً على جهازك — لا تحتاج إلى حساب أو تسجيل دخول.",
       savedStatCount: "المحفوظة", savedStatSavings: "إجمالي التوفير", savedStatAlerts: "تنبيهات نشطة",
       subSaved: "المحفوظة", subLiked: "الإعجابات", subAlerts: "تنبيهات الأسعار",
       emptyTitle: "لا توجد ألعاب هنا بعد",
@@ -284,7 +284,7 @@
       alertSavedMsg: "Alert saved and added to Price Watch",
       alertHintLocal: "For 24/7 automated delivery while closed: configure a Worker URL or GitHub Actions secrets in Settings.",
       savedTitle: "Saved Library",
-      savedSubLocal: "Stored locally — sign in with Google to link your profile.",
+      savedSubLocal: "Saved automatically on your device — no sign-in required.",
       savedStatCount: "Saved Games", savedStatSavings: "Total Savings", savedStatAlerts: "Active Alerts",
       subSaved: "Saved", subLiked: "Liked", subAlerts: "Price Alerts",
       emptyTitle: "Nothing here yet",
@@ -403,8 +403,6 @@
   // Alert & Auth modal state
   let alertTargetGameId = null;
   let alertChannel = "email";
-  let authMode = "login";
-  let googlePickerOpen = false;
 
   function t() { return I18N[state.settings.lang] || I18N.ar; }
   function isAr() { return state.settings.lang !== "en"; }
@@ -751,15 +749,6 @@
     }).join("");
     document.getElementById("desktopTabs").innerHTML = tabsHtml;
     document.getElementById("mobileTabs").innerHTML = tabsHtml;
-
-    const authBtn = document.getElementById("authNavBtn");
-    if (state.user) {
-      authBtn.className = "auth-btn signed-in";
-      authBtn.innerHTML = `<span class="avatar-circle">${esc(state.user.name.charAt(0).toUpperCase())}</span><span>${esc(state.user.name.split(" ")[0])}</span>`;
-    } else {
-      authBtn.className = "auth-btn";
-      authBtn.textContent = tr.login;
-    }
 
     document.getElementById("footerInner").innerHTML = `
       <div>
@@ -1521,9 +1510,8 @@
       <div class="podcasts-title-row">
         <div>
           <h1 class="podcasts-h1">${tr.savedTitle}</h1>
-          <p class="podcasts-sub">${state.user ? esc(state.user.email) : tr.savedSubLocal}</p>
+          <p class="podcasts-sub">${tr.savedSubLocal}</p>
         </div>
-        ${!state.user ? `<button type="button" class="btn-primary" id="savedAuthBtn">${tr.authGoogle}</button>` : ""}
       </div>
       <div class="summary-strip">
         <div class="summary-stat"><div class="s-label">${tr.savedStatCount}</div><div class="s-val num">${state.saved.length}</div></div>
@@ -1684,40 +1672,7 @@
     if (del) del.addEventListener("click", () => { delete state.alerts[g.id]; saveState(); closeAllModals(); renderMain(); });
   }
 
-  // ==================== AUTH & SETTINGS MODALS ====================
-  function openAuth() { googlePickerOpen = false; renderAuth(); document.getElementById("authModal").classList.add("open"); document.body.style.overflow = "hidden"; }
-  function renderAuth() {
-    const tr = t();
-    const title = document.getElementById("authModalTitle");
-    const body = document.getElementById("authModalBody");
-    if (state.user) {
-      title.textContent = state.user.name;
-      body.innerHTML = `<div style="text-align:center;padding:10px 0 18px"><div class="avatar-circle" style="width:56px;height:56px;font-size:22px;margin:0 auto 10px">${esc(state.user.name.charAt(0).toUpperCase())}</div><h3>${esc(state.user.name)}</h3><p style="color:var(--ink-secondary);font-size:13px">${esc(state.user.email)}</p></div><button type="button" class="btn-secondary" style="width:100%;color:var(--like)" id="signOutBtn">${tr.authSignOut}</button>`;
-      document.getElementById("signOutBtn").addEventListener("click", () => { state.user = null; saveState(); closeAllModals(); renderMain(); });
-      return;
-    }
-    title.textContent = authMode === "login" ? tr.authLogin : tr.authSignup;
-    if (googlePickerOpen) {
-      body.innerHTML = `<div style="text-align:center;margin-bottom:14px">${ICONS.google}<h3 style="margin-top:8px">${tr.authGoogle}</h3></div><div class="field"><label>${tr.authName}</label><input id="gName" value="${isAr() ? "عبدالله" : "Player"}" /></div><div class="field"><label>${tr.authEmail}</label><input id="gEmail" type="email" dir="ltr" placeholder="name@gmail.com" /></div><div id="aErr" class="form-error"></div><button type="button" class="btn-primary" style="width:100%;height:42px" id="gConfirm">${tr.authGoogle}</button>`;
-      document.getElementById("gConfirm").addEventListener("click", () => {
-        const email = document.getElementById("gEmail").value.trim();
-        if (!email.includes("@")) { document.getElementById("aErr").textContent = isAr() ? "أدخل بريداً صحيحاً" : "Valid email required"; return; }
-        state.user = { name: document.getElementById("gName").value.trim() || "LootDrop", email, provider: "google" };
-        saveState(); closeAllModals(); renderMain();
-      });
-      return;
-    }
-    body.innerHTML = `<div class="seg-tabs"><button type="button" class="seg-tab ${authMode === "login" ? "active" : ""}" data-am="login">${tr.authLogin}</button><button type="button" class="seg-tab ${authMode === "signup" ? "active" : ""}" data-am="signup">${tr.authSignup}</button></div><button type="button" class="google-btn" id="gStart">${ICONS.google}<span>${tr.authGoogle}</span></button><div class="divider-text">${tr.authOr}</div>${authMode === "signup" ? `<div class="field"><label>${tr.authName}</label><input id="aName" /></div>` : ""}<div class="field"><label>${tr.authEmail}</label><input id="aEmail" type="email" dir="ltr" /></div><div class="field"><label>${tr.authPass}</label><input id="aPass" type="password" dir="ltr" /></div><div id="aErr" class="form-error"></div><button type="button" class="btn-primary" style="width:100%;height:42px" id="aSubmit">${authMode === "login" ? tr.authSubmitLogin : tr.authSubmitSignup}</button><p class="form-note">${tr.authNote}</p>`;
-    body.querySelectorAll("[data-am]").forEach((b) => b.addEventListener("click", () => { authMode = b.dataset.am; renderAuth(); }));
-    document.getElementById("gStart").addEventListener("click", () => { googlePickerOpen = true; renderAuth(); });
-    document.getElementById("aSubmit").addEventListener("click", () => {
-      const email = document.getElementById("aEmail").value.trim(), pass = document.getElementById("aPass").value;
-      if (!email.includes("@") || pass.length < 4) { document.getElementById("aErr").textContent = isAr() ? "تحقق من البيانات" : "Check email & password"; return; }
-      state.user = { name: document.getElementById("aName")?.value.trim() || email.split("@")[0], email, provider: "email" };
-      saveState(); closeAllModals(); renderMain();
-    });
-  }
-
+  // ==================== SETTINGS & PRIVACY MODALS ====================
   function openSettings() {
     const tr = t(), s = state.settings;
     document.getElementById("settingsModalTitle").textContent = tr.settingsTitle;
@@ -1843,8 +1798,6 @@
 
     const rf = document.getElementById("resetFiltersBtn");
     if (rf) rf.addEventListener("click", () => { activeGenre = "all"; filterPlatform = "all"; filterMinPrice = ""; filterMaxPrice = ""; filterMinDisc = "all"; searchQuery = ""; document.getElementById("globalSearch").value = ""; renderMain(); });
-    const sa = document.getElementById("savedAuthBtn");
-    if (sa) sa.addEventListener("click", openAuth);
   }
 
   function init() {
@@ -1854,7 +1807,6 @@
     document.getElementById("topSyncBtn").addEventListener("click", () => fetchLiveDataJson(true));
     document.getElementById("themeToggleBtn").addEventListener("click", () => { state.settings.theme = state.settings.theme === "dark" ? "light" : "dark"; saveState(); syncChrome(); });
     document.getElementById("settingsBtn").addEventListener("click", openSettings);
-    document.getElementById("authNavBtn").addEventListener("click", openAuth);
 
     const sp = document.getElementById("searchPanel"), si = document.getElementById("globalSearch");
     document.getElementById("searchToggleBtn").addEventListener("click", () => { if (sp.classList.toggle("open")) setTimeout(() => si.focus(), 100); });
