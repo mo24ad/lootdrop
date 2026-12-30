@@ -78,7 +78,7 @@
         featured: ["أبرز الاختيارات الآن", "عناوين مميزة من PlayStation و Steam و Xbox و Switch 2"],
         freeNow: ["ألعاب مجانية الآن", "عروض Epic Games و PlayStation Plus مع تاريخ انتهاء كل عرض"],
         topDeals: ["أقوى التخفيضات اليوم", "أسعار مباشرة من Steam السعودي و CheapShark"],
-        watchList: ["بدون تخفيض — أضفها للتنبيه", "ألعاب بالسعر الرسمي حالياً؛ فعّل التنبيه بالإيميل أو تيليجرام"],
+        watchList: ["بدون تخفيض — أضفها للتنبيه", "ألعاب بالسعر الرسمي حالياً؛ فعّل التنبيه بالإيميل"],
         calendar: ["تقويم الإصدارات القادمة", "أقرب الألعاب المنتظرة — أضف أي لعبة لقائمة المتابعة"],
         ps: ["PlayStation Store", "حصريات PS5 وأقوى ألعاب المنصة"],
         sw2: ["Nintendo Switch 2 — الجيل الجديد", "مستقلة عن Switch الأصلي · دقة أعلى حتى 4K/120fps"],
@@ -120,11 +120,9 @@
       watchFullPriceSection: "ألعاب بدون تخفيض — يمكنك إضافتها للتنبيه",
       alertModalTitle: "تفعيل تنبيه نزول السعر",
       alertEmail: "الإيميل",
-      alertTelegram: "تيليجرام",
       alertTarget: "نبّهني إذا نزل السعر إلى أو أقل من",
       alertContactEmail: "بريدك الإلكتروني",
-      alertContactTg: "معرّف محادثة تيليجرام (Chat ID)",
-      alertSaveBtn: "حفظ وتفعيل التنبيه",
+            alertSaveBtn: "حفظ وتفعيل التنبيه",
       alertTestBtn: "إرسال تنبيه تجريبي الآن",
       alertRemoveBtn: "حذف التنبيه",
       alertSavedMsg: "تم حفظ التنبيه وإضافته لصفحة متابعة الأسعار",
@@ -144,9 +142,8 @@
       setLang: "لغة الموقع", setLangDesc: "التبديل الفوري بين العربية والإنجليزية",
       setCur: "العملة الافتراضية", setCurDesc: "تحويل جميع الأسعار في كل الرفوف",
       setArabic: "الألعاب الداعمة للعربية فقط", setArabicDesc: "تصفية القوائم لإظهار التعريب الرسمي فقط",
-      setDrop: "إشعارات المتصفح", setDropDesc: "تنبيه فوري داخل المتصفح عند نزول السعر",
       setWorker: "رابط خدمة التنبيهات (Worker URL)",
-      setWorkerDesc: "اختياري — لإرسال إيميل وتيليجرام حقيقيين تلقائياً (المفاتيح السرية تبقى في الخادم فقط)",
+      setWorkerDesc: "اختياري — لإرسال إيميلات حقيقية تلقائياً (المفاتيح السرية تبقى في الخادم فقط)",
       privacyBtn: "الأمان والخصوصية",
       privacyTitle: "الأمان وحماية بياناتك في mo24ad",
       privacyBody: `
@@ -234,7 +231,7 @@
         featured: ["Featured Now", "Handpicked spotlights from PlayStation, Steam, Xbox & Switch 2"],
         freeNow: ["Free Games Now", "Epic Games & PlayStation Plus offers with exact expiry dates"],
         topDeals: ["Top Deals Today", "Live prices from Steam SA and CheapShark"],
-        watchList: ["Full Price — Watch for Drops", "Set an Email or Telegram alert for the day a sale drops"],
+        watchList: ["Full Price — Watch for Drops", "Set an Email alert for the day a sale drops"],
         calendar: ["Upcoming Releases", "Closest announced releases — add any title to your watchlist"],
         ps: ["PlayStation Store", "PS5 exclusives and top console hits"],
         sw2: ["Nintendo Switch 2 — Next Gen", "Separate from original Switch · up to 4K/120fps"],
@@ -274,11 +271,9 @@
       watchFullPriceSection: "Full-Price Games — Add an Alert",
       alertModalTitle: "Set Price-Drop Alert",
       alertEmail: "Email",
-      alertTelegram: "Telegram",
       alertTarget: "Alert me when price drops to or below",
       alertContactEmail: "Your Email Address",
-      alertContactTg: "Telegram Chat ID",
-      alertSaveBtn: "Save & Activate Alert",
+            alertSaveBtn: "Save & Activate Alert",
       alertTestBtn: "Send Test Alert Now",
       alertRemoveBtn: "Remove Alert",
       alertSavedMsg: "Alert saved and added to Price Watch",
@@ -298,9 +293,8 @@
       setLang: "Site Language", setLangDesc: "Instant Arabic / English switching",
       setCur: "Default Currency", setCurDesc: "Converts every price across all shelves",
       setArabic: "Arabic-supported games only", setArabicDesc: "Show only games with Arabic localization",
-      setDrop: "Browser notifications", setDropDesc: "Instant browser alert when a watched game drops",
       setWorker: "Alert Worker URL (optional)",
-      setWorkerDesc: "For real 24/7 Email & Telegram delivery (secrets stay server-side only)",
+      setWorkerDesc: "For real 24/7 Email delivery (secrets stay server-side only)",
       privacyBtn: "Security & Privacy",
       privacyTitle: "Security & Privacy on mo24ad",
       privacyBody: `
@@ -337,7 +331,6 @@
       lang: "ar",
       currency: "SAR",
       arabicOnly: false,
-      notifyDrop: true,
       workerUrl: "",
     },
   };
@@ -407,7 +400,6 @@
 
   // Alert & Auth modal state
   let alertTargetGameId = null;
-  let alertChannel = "email";
 
   function t() { return I18N[state.settings.lang] || I18N.ar; }
   function isAr() { return state.settings.lang !== "en"; }
@@ -600,23 +592,24 @@
         else g.offers.push(obj);
       }
 
-      // Check real price drop against user's active alerts
+      // Check real price drop against user's active alerts (and update baseline to prevent duplicate alerts)
       const al = state.alerts[g.id];
       const newBest = getBestOffer(g)?.price;
-      if (al && newBest && newBest <= al.targetSAR && prevBest && newBest < prevBest) {
-        newlyDropped.push({ game: g, oldP: prevBest, newP: newBest, alert: al });
+      const baseline = al?.lastNotifiedPrice ?? al?.baselineSAR ?? prevBest;
+      if (al && newBest && newBest <= al.targetSAR && baseline && newBest < baseline) {
+        newlyDropped.push({ game: g, oldP: baseline, newP: newBest, alert: al });
+        al.lastNotifiedPrice = newBest;
+        al.baselineSAR = newBest;
       }
     });
 
-    if (newlyDropped.length && state.settings.notifyDrop) {
+    if (newlyDropped.length) {
+      saveState();
       newlyDropped.forEach((d) => {
         const msg = isAr()
           ? `🔔 نزل سعر ${d.game.title} من ${formatPrice(d.oldP)} إلى ${formatPrice(d.newP)}!`
           : `🔔 ${d.game.title} dropped from ${formatPrice(d.oldP)} to ${formatPrice(d.newP)}!`;
         showToast(msg);
-        if ("Notification" in window && Notification.permission === "granted") {
-          new Notification("mo24ad — Price Drop!", { body: msg });
-        }
       });
     }
   }
@@ -1365,7 +1358,7 @@
                     <div>
                       <div style="font-weight:700;font-size:14.5px">${esc(game.title)}</div>
                       <div style="font-size:12px;color:var(--ink-secondary)">
-                        ${alert.channel === "telegram" ? "Telegram" : "Email"}${alert.contact ? ` · ${esc(alert.contact)}` : ""}
+                        ${tr.alertEmail}${alert.contact ? ` · ${esc(alert.contact)}` : ""}
                       </div>
                     </div>
                   </div>
@@ -1597,16 +1590,18 @@
     bindDynamic();
   }
 
-  // ==================== REAL ALERT MODAL (EMAIL / TELEGRAM) ====================
+  // ==================== REAL ALERT MODAL (EMAIL ONLY) ====================
   function openAlertModal(gameId) {
     const g = games.find((x) => x.id === gameId);
     if (!g) return;
     alertTargetGameId = gameId;
-    const existing = state.alerts[gameId];
-    alertChannel = existing?.channel || "email";
     renderAlertModal();
     document.getElementById("alertModal").classList.add("open");
     document.body.style.overflow = "hidden";
+  }
+
+  function isValidEmail(email) {
+    return typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
   }
 
   function renderAlertModal() {
@@ -1616,7 +1611,8 @@
     const best = getBestOffer(g);
     const existing = state.alerts[g.id];
     const targetVal = existing?.targetSAR ?? Math.max(10, Math.round(best.price * 0.8));
-    const contactVal = existing?.contact || (alertChannel === "email" ? (state.user?.email || "") : "");
+    const contactVal = existing?.contact || "";
+    const isLive = !!best.verified;
 
     document.getElementById("alertModalTitle").textContent = tr.alertModalTitle;
     const body = document.getElementById("alertModalBody");
@@ -1625,18 +1621,16 @@
         <img src="${getImg(g.slug, 0)}" alt="${esc(g.title)}" style="width:74px;height:44px;object-fit:cover;border-radius:9px" />
         <div>
           <div style="font-weight:700">${esc(g.title)}</div>
-          <div style="font-size:12px;color:var(--ink-secondary)">${isAr() ? "السعر الحالي" : "Current"}: <strong class="num-rtl">${formatPrice(best.price)}</strong> · ${storeMeta(best.store).name}</div>
+          <div style="font-size:12px;color:var(--ink-secondary);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px">
+            <span>${isAr() ? "السعر الحالي" : "Current"}: <strong class="num-rtl">${formatPrice(best.price)}</strong> · ${storeMeta(best.store).name}</span>
+            <span class="src-badge ${isLive ? "live" : "est"} dot">${isLive ? tr.liveBadge : tr.estBadge}</span>
+          </div>
         </div>
       </div>
 
-      <div class="channel-seg">
-        <button type="button" class="channel-card ${alertChannel === "email" ? "active" : ""}" data-ch="email">📧 ${tr.alertEmail}</button>
-        <button type="button" class="channel-card ${alertChannel === "telegram" ? "active" : ""}" data-ch="telegram">✈️ ${tr.alertTelegram}</button>
-      </div>
-
       <div class="field">
-        <label>${alertChannel === "email" ? tr.alertContactEmail : tr.alertContactTg}</label>
-        <input id="alContact" type="${alertChannel === "email" ? "email" : "text"}" dir="ltr" placeholder="${alertChannel === "email" ? "you@gmail.com" : "e.g. 123456789"}" value="${esc(contactVal)}" />
+        <label>${tr.alertContactEmail} *</label>
+        <input id="alContact" type="email" dir="ltr" required placeholder="you@gmail.com" value="${esc(contactVal)}" />
       </div>
       <div class="field">
         <label>${tr.alertTarget} (SAR)</label>
@@ -1649,29 +1643,31 @@
       <p class="form-note">${tr.alertHintLocal}</p>
     `;
 
-    body.querySelectorAll("[data-ch]").forEach((b) => b.addEventListener("click", () => { alertChannel = b.dataset.ch; renderAlertModal(); }));
     document.getElementById("alSaveBtn").addEventListener("click", async () => {
       const contact = document.getElementById("alContact").value.trim();
       const targetSAR = Math.max(1, Number(document.getElementById("alTarget").value) || Math.round(best.price * 0.8));
-      if (alertChannel === "email" && contact && !contact.includes("@")) {
-        document.getElementById("alErr").textContent = isAr() ? "أدخل بريداً إلكترونياً صحيحاً" : "Enter a valid email address";
+      const errEl = document.getElementById("alErr");
+      if (!isValidEmail(contact)) {
+        errEl.textContent = isAr() ? "يرجى إدخال بريد إلكتروني صحيح (حقل الإيميل إجباري)." : "Please enter a valid email address (required).";
         return;
       }
-      state.alerts[g.id] = { targetSAR, channel: alertChannel, contact, createdAt: new Date().toISOString().slice(0, 10) };
+      errEl.textContent = "";
+      state.alerts[g.id] = {
+        targetSAR,
+        channel: "email",
+        contact,
+        baselineSAR: best.price,
+        createdAt: new Date().toISOString().slice(0, 10),
+      };
       if (!state.saved.includes(g.id)) state.saved.push(g.id);
       saveState();
 
-      if ("Notification" in window && Notification.permission === "default") {
-        Notification.requestPermission().catch(() => {});
-      }
-
-      // Send real subscription to optional Worker URL if configured
-      if (state.settings.workerUrl && contact) {
+      if (state.settings.workerUrl) {
         try {
           await fetch(`${state.settings.workerUrl.replace(/\/$/, "")}/subscribe`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ gameId: g.id, title: g.title, channel: alertChannel, contact, targetPriceSAR: targetSAR, currentPriceSAR: best.price, gameUrl: getGameUrl(g.id) }),
+            body: JSON.stringify({ gameId: g.id, title: g.title, channel: "email", contact, targetPriceSAR: targetSAR, currentPriceSAR: best.price, gameUrl: getGameUrl(g.id) }),
           });
         } catch {}
       }
@@ -1684,32 +1680,30 @@
     document.getElementById("alTestBtn").addEventListener("click", async () => {
       const contact = document.getElementById("alContact").value.trim();
       const targetSAR = Math.max(1, Number(document.getElementById("alTarget").value) || Math.round(best.price * 0.8));
-      const oldP = best.original > best.price ? best.original : Math.round(best.price * 1.25);
-      const newP = targetSAR;
-      const link = getGameUrl(g.id);
-      const msg = `🔔 mo24ad — تنبيه نزول سعر!\nاللعبة: ${g.title}\nالسعر القديم: ${oldP} ر.س\nالسعر الجديد: ${newP} ر.س\nالرابط: ${link}`;
+      const errEl = document.getElementById("alErr");
+      if (!isValidEmail(contact)) {
+        errEl.textContent = isAr() ? "يرجى إدخال بريد إلكتروني صحيح أولاً." : "Please enter a valid email address first.";
+        return;
+      }
+      errEl.textContent = "";
 
-      // 1. Worker endpoint delivery if configured (tokens remain server-side only)
-      if (state.settings.workerUrl && contact) {
-        try {
-          const res = await fetch(`${state.settings.workerUrl.replace(/\/$/, "")}/subscribe`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ gameId: g.id, title: g.title, channel: alertChannel, contact, targetPriceSAR: targetSAR, currentPriceSAR: best.price, gameUrl: link }),
-          });
-          if (res.ok) { showToast(isAr() ? "تم إرسال رسالة تأكيد (Double Opt-In) عبر الخادم!" : "Verification alert sent via Worker!"); return; }
-        } catch {}
+      if (!state.settings.workerUrl) {
+        showToast(isAr() ? "الإرسال الحقيقي يحتاج Worker URL، التنبيه محفوظ في متصفحك فقط" : "Real email delivery requires a Worker URL; alert is saved in your browser only.");
+        return;
       }
-      // 2. Safe local fallback: mailto draft for email OR browser notification + clipboard copy
-      if (alertChannel === "email" && contact) {
-        window.open(`mailto:${encodeURIComponent(contact)}?subject=${encodeURIComponent(`mo24ad: ${g.title}`)}&body=${encodeURIComponent(msg)}`, "_blank");
-      } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(msg).catch(() => {});
-      }
-      if ("Notification" in window && Notification.permission === "granted") {
-        new Notification("mo24ad Test Alert", { body: `${g.title}: ${oldP} → ${newP} SAR` });
-      }
-      showToast(isAr() ? "تم تجهيز ونسخ نص التنبيه محلياً بأمان." : "Test alert prepared & copied safely locally.");
+
+      try {
+        const res = await fetch(`${state.settings.workerUrl.replace(/\/$/, "")}/subscribe`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ gameId: g.id, title: g.title, channel: "email", contact, targetPriceSAR: targetSAR, currentPriceSAR: best.price, gameUrl: getGameUrl(g.id) }),
+        });
+        if (res.ok) {
+          showToast(isAr() ? "تم إرسال رسالة تأكيد (Double Opt-In) عبر الخادم!" : "Verification email sent via Worker!");
+          return;
+        }
+      } catch {}
+      showToast(isAr() ? "تعذّر الاتصال بالخادم (Worker URL). تحقق من الرابط." : "Could not reach Worker URL.");
     });
 
     const del = document.getElementById("alDelBtn");
@@ -1727,7 +1721,6 @@
         <div class="setting-row"><div><div class="setting-label">${tr.setCur}</div><div class="setting-desc">${tr.setCurDesc}</div></div><select class="sort-select" id="setCur">${Object.entries(window.CURRENCIES).map(([k, v]) => `<option value="${k}" ${s.currency === k ? "selected" : ""}>${isAr() ? v.labelAr : v.labelEn}</option>`).join("")}</select></div>
         <div class="setting-row"><div><div class="setting-label">${tr.setDark}</div><div class="setting-desc">${tr.setDarkDesc}</div></div><label class="switch"><input type="checkbox" id="setDark" ${s.theme === "dark" ? "checked" : ""} /><span class="switch-track"></span></label></div>
         <div class="setting-row"><div><div class="setting-label">${tr.setArabic}</div><div class="setting-desc">${tr.setArabicDesc}</div></div><label class="switch"><input type="checkbox" id="setArOnly" ${s.arabicOnly ? "checked" : ""} /><span class="switch-track"></span></label></div>
-        <div class="setting-row"><div><div class="setting-label">${tr.setDrop}</div><div class="setting-desc">${tr.setDropDesc}</div></div><label class="switch"><input type="checkbox" id="setDrop" ${s.notifyDrop ? "checked" : ""} /><span class="switch-track"></span></label></div>
       </div>
       <div class="setting-card" style="padding:13px 15px;margin-bottom:14px">
         <div class="field" style="margin-bottom:0"><label>${tr.setWorker}</label><input id="setWorker" dir="ltr" placeholder="https://lootdrop-alerts.workers.dev" value="${esc(s.workerUrl || "")}" /><div class="setting-desc" style="margin-top:3px">${tr.setWorkerDesc}</div></div>
@@ -1744,7 +1737,6 @@
     document.getElementById("setCur").addEventListener("change", (e) => { state.settings.currency = e.target.value; saveState(); renderMain(); });
     document.getElementById("setDark").addEventListener("change", (e) => { state.settings.theme = e.target.checked ? "dark" : "light"; saveState(); syncChrome(); });
     document.getElementById("setArOnly").addEventListener("change", (e) => { state.settings.arabicOnly = e.target.checked; saveState(); renderMain(); });
-    document.getElementById("setDrop").addEventListener("change", (e) => { state.settings.notifyDrop = e.target.checked; saveState(); });
     document.getElementById("setWorker").addEventListener("change", (e) => { state.settings.workerUrl = e.target.value.trim(); saveState(); });
     document.getElementById("setPrivacyBtn").addEventListener("click", () => { closeAllModals(); openPrivacyModal(); });
     document.getElementById("setExportBtn").addEventListener("click", () => {
