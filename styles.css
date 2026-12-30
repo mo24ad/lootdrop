@@ -1619,3 +1619,158 @@ html[dir="ltr"] .switch input:checked + .switch-track::after { transform: transl
   .cal-card { flex: 0 0 80vw; }
   .platform-grid-5 { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================
+   APPLE iOS 26 LIQUID GLASS FLOATING BOTTOM DOCK + STORE SWITCHER
+   ========================================================== */
+
+.container {
+  padding-bottom: 108px;
+}
+
+.footer {
+  padding-bottom: 108px;
+}
+
+.store-switcher-wrap {
+  max-width: 1320px;
+  margin: 10px auto 0;
+  padding: 0 20px;
+}
+
+.store-switcher-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px 2px;
+}
+.store-switcher-bar::-webkit-scrollbar { display: none; }
+
+.store-switch-pill {
+  white-space: nowrap;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.16s var(--ease);
+}
+.store-switch-pill:hover {
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+.store-switch-pill.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+/* Floating Liquid Glass Bottom Dock */
+.apple-dock {
+  position: fixed;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 85;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 2px;
+  width: min(560px, calc(100vw - 24px));
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+html[data-theme="dark"] .apple-dock {
+  background: rgba(28, 28, 32, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.dock-item {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--ink-secondary);
+  font-size: 10.5px;
+  font-weight: 600;
+  transition: color 0.18s var(--ease), background-color 0.18s var(--ease), transform 0.16s var(--ease);
+}
+
+.dock-item:hover {
+  color: var(--ink);
+}
+.dock-item:active {
+  transform: scale(0.95);
+}
+
+.dock-item.active {
+  color: var(--accent);
+  background: rgba(0, 113, 227, 0.11);
+}
+html[data-theme="dark"] .dock-item.active {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.dock-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  padding-inline: 2px;
+}
+
+.dock-badge {
+  position: absolute;
+  top: 4px;
+  inset-inline-end: calc(50% - 17px);
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.toast-container {
+  bottom: 84px;
+}
+
+@media (max-width: 640px) {
+  .store-switcher-wrap { padding: 0 14px; }
+  .apple-dock {
+    width: calc(100vw - 20px);
+    padding: 5px 6px;
+  }
+  .dock-item {
+    height: 48px;
+    font-size: 10px;
+  }
+}

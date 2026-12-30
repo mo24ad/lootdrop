@@ -391,7 +391,8 @@
   let globalUpdatedAt = null;
 
   // Routing & filter state
-  let activeTab = "home"; // home | playstation | nintendo | steam | xbox | free | calendar | watch | saved | catalog | game
+  let activeTab = "home";
+  let selectedStore = "all"; // all | playstation | switch2 | switch1 | steam | xbox // home | playstation | nintendo | steam | xbox | free | calendar | watch | saved | catalog | game
   let activeGameId = null;
   let activeShotIdx = 0;
   let activeGenre = "all";
@@ -745,14 +746,53 @@
     document.getElementById("catalogPulse").innerHTML = `<span class="pulse-dot"></span><span class="num-rtl">${tr.pulse(games.length, discN, games.length - discN, liveN)}</span>`;
 
     const watchCount = Object.keys(state.alerts).length + state.upcomingWatch.length;
-    const tabOrder = ["home", "playstation", "nintendo", "steam", "xbox", "free", "calendar", "watch", "saved"];
-    const tabsHtml = tabOrder.map((id) => {
-      const cnt = id === "saved" ? state.saved.length : id === "watch" ? watchCount : 0;
-      const badge = cnt > 0 ? `<span class="tab-count num">${cnt}</span>` : "";
-      return `<button type="button" class="nav-tab ${activeTab === id ? "active" : ""}" data-route="${id}">${tr.tabs[id]}${badge}</button>`;
-    }).join("");
-    document.getElementById("desktopTabs").innerHTML = tabsHtml;
-    document.getElementById("mobileTabs").innerHTML = tabsHtml;
+    const dockItems = [
+      { id: "home", label: tr.tabs.home, icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>` },
+      { id: "free", label: tr.tabs.free, icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>` },
+      { id: "calendar", label: tr.tabs.calendar, icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>` },
+      { id: "watch", label: tr.tabs.watch, badge: watchCount, icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>` },
+      { id: "saved", label: tr.tabs.saved, badge: state.saved.length, icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>` },
+    ];
+    const dockEl = document.getElementById("appleDock");
+    if (dockEl) {
+      dockEl.innerHTML = dockItems.map((it) => `
+        <button type="button" class="dock-item ${activeTab === it.id ? "active" : ""}" data-route="${it.id}">
+          ${it.icon}
+          ${it.badge ? `<span class="dock-badge num">${it.badge}</span>` : ""}
+          <span class="dock-label">${it.label}</span>
+        </button>
+      `).join("");
+    }
+
+    const stores = [
+      { id: "all", label: tr.allLabel, color: "var(--ink)" },
+      { id: "playstation", label: "PlayStation", color: "var(--st-ps)" },
+      { id: "switch2", label: "Switch 2", color: "var(--st-sw2)" },
+      { id: "switch1", label: "Nintendo Switch", color: "var(--st-sw1)" },
+      { id: "steam", label: "Steam (PC)", color: "var(--st-steam)" },
+      { id: "xbox", label: "Xbox", color: "var(--st-xbox)" },
+    ];
+    const swEl = document.getElementById("storeSwitcherBar");
+    if (swEl) {
+      swEl.style.display = activeTab === "game" ? "none" : "block";
+      swEl.innerHTML = `<div class="store-switcher-bar">${stores.map((st) => `
+        <button type="button" class="store-switch-pill ${selectedStore === st.id ? "active" : ""}" data-switch-store="${st.id}">
+          ${st.id !== "all" ? `<span class="store-dot" style="background:${st.color}"></span>` : ""}
+          <span>${st.label}</span>
+        </button>
+      `).join("")}</div>`;
+      swEl.querySelectorAll("[data-switch-store]").forEach((b) => b.addEventListener("click", () => {
+        selectedStore = b.dataset.switchStore;
+        if (selectedStore === "switch2" || selectedStore === "switch1") {
+          nintendoFilter = selectedStore;
+          navigateTo("nintendo");
+        } else if (["playstation", "steam", "xbox"].includes(selectedStore)) {
+          navigateTo(selectedStore);
+        } else {
+          navigateTo("home");
+        }
+      }));
+    }
 
     document.getElementById("footerInner").innerHTML = `
       <div>

@@ -9,6 +9,7 @@ window.LOOTDROP_SITE_URL = "https://mo24ad.github.io/lootdrop/";
 window.PS_PLUS_FREE_GAMES = [
   {
     id: "psplus-thps-3-4",
+    image: "assets/steam/psplus-thps-3-4_cover.jpg",
     title: "Tony Hawk's Pro Skater 3 + 4",
     titleAr: "توني هوك برو سكيتر 3 + 4",
     platform: "psplus",
@@ -25,6 +26,7 @@ window.PS_PLUS_FREE_GAMES = [
   },
   {
     id: "psplus-db-xv2",
+    image: "assets/steam/psplus-db-xv2_cover.jpg",
     title: "Dragon Ball Xenoverse 2",
     titleAr: "دراغون بول زينوفيرس 2",
     platform: "psplus",
@@ -41,6 +43,7 @@ window.PS_PLUS_FREE_GAMES = [
   },
   {
     id: "psplus-amnesia-bunker",
+    image: "assets/steam/psplus-amnesia-bunker_cover.jpg",
     title: "Amnesia: The Bunker",
     titleAr: "أمنيجيا: ذا بانكر",
     platform: "psplus",
@@ -57,6 +60,7 @@ window.PS_PLUS_FREE_GAMES = [
   },
   {
     id: "psplus-astro-extra",
+    image: "assets/steam/astro-bot_cover.jpg",
     title: "Astro Bot",
     titleAr: "أسترو بوت",
     platform: "psplus",
@@ -73,6 +77,7 @@ window.PS_PLUS_FREE_GAMES = [
   },
   {
     id: "psplus-me-legendary",
+    image: "assets/steam/psplus-me-legendary_cover.jpg",
     title: "Mass Effect Legendary Edition",
     titleAr: "ماس إفكت النسخة الأسطورية",
     platform: "psplus",
