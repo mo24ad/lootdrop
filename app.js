@@ -388,6 +388,8 @@
   let selectedStore = "all"; // all | playstation | switch2 | switch1 | steam | xbox // home | playstation | nintendo | steam | xbox | free | calendar | watch | saved | catalog | game
   let activeGameId = null;
   let activeShotIdx = 0;
+  let activeMediaMode = "images"; // images | videos
+  let activeClipIdx = 0;
   let activeGenre = "all";
   let filterPlatform = "all";
   let filterMinPrice = "";
@@ -702,6 +704,8 @@
         activeTab = "game";
         activeGameId = id;
         activeShotIdx = 0;
+        activeMediaMode = "images";
+        activeClipIdx = 0;
         const g = games.find((x) => x.id === id);
         if (g && g.offers.some((o) => o.store === "steam") && !getLiveEntry(g)?.cheapsharkBest) {
           refreshSingleGameCheapShark(g);
@@ -1194,13 +1198,38 @@
 
         <section class="game-page-hero">
           <div>
-            <div class="gallery-main">
-              <img class="bg-blur" src="${getImg(game.slug, activeShotIdx)}" alt="" aria-hidden="true" />
-              <img class="fg-art" src="${getImg(game.slug, activeShotIdx)}" alt="${esc(game.title)}" />
-              ${totalShots > 1 ? `<button type="button" class="gallery-nav prev" id="gpPrev">‹</button><button type="button" class="gallery-nav next" id="gpNext">›</button>` : ""}
-              <div class="gallery-caption">${esc(tr.shots[activeShotIdx] || "")} · <span class="num">${activeShotIdx + 1}/${totalShots}</span></div>
-            </div>
-            ${totalShots > 1 ? `<div class="gallery-thumbs" style="margin-bottom:0">${thumbs}</div>` : ""}
+            ${(() => {
+              const clips = (window.GAME_VIDEOS && window.GAME_VIDEOS[game.slug]) || [];
+              const hasClips = clips.length > 0;
+              const modeTabs = hasClips ? `
+                <div class="media-mode-tabs">
+                  <button type="button" class="media-mode-btn ${activeMediaMode === "images" ? "active" : ""}" data-media-mode="images">${isAr() ? "الصور" : "Images"} (${totalShots})</button>
+                  <button type="button" class="media-mode-btn ${activeMediaMode === "videos" ? "active" : ""}" data-media-mode="videos">${isAr() ? "مقاطع اللعبة" : "Game Clips"} (${clips.length})</button>
+                </div>` : "";
+              if (activeMediaMode === "videos" && hasClips) {
+                const clip = clips[activeClipIdx] || clips[0];
+                let player = "";
+                if (clip.yt) {
+                  player = `<div class="video-player-box"><iframe src="https://www.youtube-nocookie.com/embed/${esc(clip.yt)}?rel=0" title="${esc(clip.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+                } else {
+                  const poster = clip.thumb ? `poster="${esc(clip.thumb)}"` : `poster="${getImg(game.slug, 0)}"`;
+                  const srcTag = clip.mp4 ? `<source src="${esc(clip.mp4)}" type="video/mp4" />` : clip.webm ? `<source src="${esc(clip.webm)}" type="video/webm" />` : `<source src="${esc(clip.hls)}" type="application/x-mpegURL" />`;
+                  player = `<div class="video-player-box"><video controls playsinline preload="metadata" ${poster}>${srcTag}</video></div>`;
+                }
+                const clipBtns = clips.length > 1 ? `<div class="gallery-thumbs" style="margin-bottom:0">${clips.map((c, idx) => `<button type="button" class="thumb-btn ${idx === activeClipIdx ? "active" : ""}" data-gp-clip="${idx}" title="${esc(c.title)}"><img src="${esc(c.thumb || getImg(game.slug, 0))}" alt="${esc(c.title)}" /></button>`).join("")}</div>` : "";
+                return `${modeTabs}${player}<div style="font-size:12px;color:var(--ink-secondary);margin-top:6px">${esc(clip.title)}</div>${clipBtns}`;
+              }
+              return `
+                ${modeTabs}
+                <div class="gallery-main">
+                  <img class="bg-blur" src="${getImg(game.slug, activeShotIdx)}" alt="" aria-hidden="true" />
+                  <img class="fg-art" src="${getImg(game.slug, activeShotIdx)}" alt="${esc(game.title)}" />
+                  ${totalShots > 1 ? `<button type="button" class="gallery-nav prev" id="gpPrev">‹</button><button type="button" class="gallery-nav next" id="gpNext">›</button>` : ""}
+                  <div class="gallery-caption">${esc(tr.shots[activeShotIdx] || "")} · <span class="num">${activeShotIdx + 1}/${totalShots}</span></div>
+                </div>
+                ${totalShots > 1 ? `<div class="gallery-thumbs" style="margin-bottom:0">${thumbs}</div>` : ""}
+              `;
+            })()}
           </div>
 
           <div class="gp-info">
@@ -1806,6 +1835,8 @@
 
     // Dedicated Game Page gallery
     document.querySelectorAll("[data-gp-shot]").forEach((b) => b.addEventListener("click", () => { activeShotIdx = Number(b.dataset.gpShot); renderMain(); }));
+    document.querySelectorAll("[data-media-mode]").forEach((b) => b.addEventListener("click", () => { activeMediaMode = b.dataset.mediaMode; renderMain(); }));
+    document.querySelectorAll("[data-gp-clip]").forEach((b) => b.addEventListener("click", () => { activeClipIdx = Number(b.dataset.gpClip); renderMain(); }));
     const gpPrev = document.getElementById("gpPrev"), gpNext = document.getElementById("gpNext");
     if (gpPrev || gpNext) {
       const g = games.find((x) => x.id === activeGameId);

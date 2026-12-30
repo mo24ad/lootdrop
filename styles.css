@@ -1774,3 +1774,41 @@ html[data-theme="dark"] .dock-item.active {
     font-size: 10px;
   }
 }
+
+/* Video Clips alongside Images */
+.media-mode-tabs {
+  display: inline-flex;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+  margin-bottom: 10px;
+}
+.media-mode-btn {
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: all 0.16s var(--ease);
+}
+.media-mode-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+.video-player-box {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--line);
+}
+.video-player-box video,
+.video-player-box iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+}
