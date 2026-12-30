@@ -1,5 +1,5 @@
 /* ==========================================================
-   LootDrop — كتالوج 55 لعبة بأسعار وصور رسمية
+   mo24ad — كتالوج 55 لعبة بأسعار وصور رسمية
    Prices include real Steam Saudi Arabia (SAR) snapshots +
    curated PlayStation, Xbox, Nintendo Switch 2 & Switch data.
    ========================================================== */

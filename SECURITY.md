@@ -1,4 +1,4 @@
-# Security & Privacy Architecture — LootDrop
+# Security & Privacy Architecture — mo24ad
 
 ## 1. Zero-Server Personal Data by Default
 When hosted on GitHub Pages without a custom alert Worker configured:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-LootDrop Live Price & Free Games Updater
+mo24ad Live Price & Free Games Updater
 - Fetches REAL Steam Saudi Arabia (cc=sa) prices & discounts
 - Fetches REAL CheapShark PC prices & historical lowest prices (cheapestPriceEver)
 - Fetches REAL Epic Games Store free games (with exact end dates)
@@ -25,7 +25,7 @@ LIVE_JSON = os.path.join(ROOT, "live-data.json")
 ALERTS_JSON = os.path.join(ROOT, "alerts.json")
 
 SITE_URL = os.environ.get("LOOTDROP_SITE_URL", "https://mo24ad.github.io/lootdrop/").rstrip("/") + "/"
-USER_AGENT = "LootDrop/2.0 (https://mo24ad.github.io/lootdrop/)"
+USER_AGENT = "mo24ad/2.0 (https://mo24ad.github.io/lootdrop/)"
 USD_TO_SAR = 3.75
 
 # Verified Steam AppIDs for multiplatform games in data.js
@@ -305,7 +305,7 @@ def process_repo_alerts(live_games, prev_games):
     tg_token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
     tg_chat_default = os.environ.get("TELEGRAM_CHAT_ID", "")
     resend_key = os.environ.get("RESEND_API_KEY", "")
-    resend_from = os.environ.get("RESEND_FROM", "LootDrop <alerts@lootdrop.app>")
+    resend_from = os.environ.get("RESEND_FROM", "mo24ad <alerts@lootdrop.app>")
     sent_count = 0
 
     for al in alerts:
@@ -325,7 +325,7 @@ def process_repo_alerts(live_games, prev_games):
 
         link = f"{SITE_URL}#/game/{gid}"
         msg = (
-            f"🔔 LootDrop — تنبيه نزول سعر!\n"
+            f"🔔 mo24ad — تنبيه نزول سعر!\n"
             f"اللعبة: {al.get('title', gid)}\n"
             f"السعر القديم: {old_p:.0f} ر.س\n"
             f"السعر الجديد: {new_p:.0f} ر.س\n"
@@ -337,7 +337,7 @@ def process_repo_alerts(live_games, prev_games):
             ok = send_telegram_alert(tg_token, al.get("contact") or tg_chat_default, msg)
         elif al.get("channel") == "email":
             html = msg.replace("\n", "<br>")
-            ok = send_resend_email(resend_key, resend_from, al.get("contact"), f"LootDrop: {al.get('title', gid)} بسعر {new_p:.0f} ر.س", html)
+            ok = send_resend_email(resend_key, resend_from, al.get("contact"), f"mo24ad: {al.get('title', gid)} بسعر {new_p:.0f} ر.س", html)
         if ok:
             al["lastNotifiedPrice"] = new_p
             al["lastNotifiedAt"] = now_iso()
@@ -361,7 +361,7 @@ def main():
     stamp = now_iso()
     date_key = today_date()
 
-    print(f"[{stamp}] Updating LootDrop live prices...")
+    print(f"[{stamp}] Updating mo24ad live prices...")
     steam_prices = fetch_steam_prices_batch(STEAM_APP_IDS.values())
     print(f"  Steam SA live prices fetched: {len(steam_prices)}/{len(STEAM_APP_IDS)}")
 

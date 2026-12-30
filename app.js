@@ -1,5 +1,5 @@
 /* ==========================================================
-   LootDrop v2 — Live Prices, Dedicated Game Pages, Charts,
+   mo24ad v2 — Live Prices, Dedicated Game Pages, Charts,
    Real Alerts (Email / Telegram), Free Games, Calendar & Filters
    ========================================================== */
 
@@ -11,7 +11,7 @@
 
   const I18N = {
     ar: {
-      brand: "LootDrop",
+      brand: "mo24ad",
       brandSub: "أسعار الألعاب",
       tabs: {
         home: "اكتشف",
@@ -135,7 +135,7 @@
       subSaved: "المحفوظة", subLiked: "الإعجابات", subAlerts: "تنبيهات الأسعار",
       emptyTitle: "لا توجد ألعاب هنا بعد",
       emptySub: "اضغط على أيقونة الحفظ أو جرس التنبيه على أي لعبة لإضافتها هنا.",
-      footerLeft: "LootDrop — أسعار وتخفيضات الألعاب",
+      footerLeft: "mo24ad — أسعار وتخفيضات الألعاب",
       footerRight: "الأسعار المباشرة من Steam السعودي و CheapShark و Epic Games. الأسعار غير المؤكدة تُوسم صراحةً بـ «سعر استرشادي».",
       pulse: (total, disc, full, liveN) => `${total} لعبة · ${disc} بتخفيض · ${full} بدون تخفيض · ${liveN} بسعر مباشر`,
       shots: ["الصورة الرسمية", "لقطة من اللعب 1", "لقطة من اللعب 2"],
@@ -148,7 +148,7 @@
       setWorker: "رابط خدمة التنبيهات (Worker URL)",
       setWorkerDesc: "اختياري — لإرسال إيميل وتيليجرام حقيقيين تلقائياً (المفاتيح السرية تبقى في الخادم فقط)",
       privacyBtn: "الأمان والخصوصية",
-      privacyTitle: "الأمان وحماية بياناتك في LootDrop",
+      privacyTitle: "الأمان وحماية بياناتك في mo24ad",
       privacyBody: `
         <div class="setting-card" style="margin-bottom:14px">
           <div class="setting-row"><div><div class="setting-label">1. تخزين محلي آمن بدون خادم تتبّع</div><div class="setting-desc">إيميلك وألعابك المحفوظة وتنبيهاتك تبقى داخل متصفحك فقط (localStorage) ولا تُرسل لأي طرف ثالث ولا تُحفظ في مستودع GitHub العام.</div></div></div>
@@ -167,7 +167,7 @@
       hoursLeft: (h) => (h <= 1 ? "باقي أقل من ساعة" : `باقي ${h} ساعة`),
     },
     en: {
-      brand: "LootDrop",
+      brand: "mo24ad",
       brandSub: "Game Deals",
       tabs: {
         home: "Discover",
@@ -289,7 +289,7 @@
       subSaved: "Saved", subLiked: "Liked", subAlerts: "Price Alerts",
       emptyTitle: "Nothing here yet",
       emptySub: "Tap the bookmark or alert bell on any game to track it here.",
-      footerLeft: "LootDrop — Game Deals",
+      footerLeft: "mo24ad — Game Deals",
       footerRight: "Live prices via Steam SA, CheapShark & Epic Games. Unverified store prices are clearly labeled 'Indicative Price'.",
       pulse: (total, disc, full, liveN) => `${total} games · ${disc} on sale · ${full} full price · ${liveN} live verified`,
       shots: ["Official Cover", "Gameplay Shot 1", "Gameplay Shot 2"],
@@ -302,7 +302,7 @@
       setWorker: "Alert Worker URL (optional)",
       setWorkerDesc: "For real 24/7 Email & Telegram delivery (secrets stay server-side only)",
       privacyBtn: "Security & Privacy",
-      privacyTitle: "Security & Privacy on LootDrop",
+      privacyTitle: "Security & Privacy on mo24ad",
       privacyBody: `
         <div class="setting-card" style="margin-bottom:14px">
           <div class="setting-row"><div><div class="setting-label">1. Local-First Storage</div><div class="setting-desc">Your email, saved games, and alerts stay strictly in your browser (localStorage) and are never uploaded to our public GitHub repo or third-party trackers.</div></div></div>
@@ -614,7 +614,7 @@
           : `🔔 ${d.game.title} dropped from ${formatPrice(d.oldP)} to ${formatPrice(d.newP)}!`;
         showToast(msg);
         if ("Notification" in window && Notification.permission === "granted") {
-          new Notification("LootDrop — Price Drop!", { body: msg });
+          new Notification("mo24ad — Price Drop!", { body: msg });
         }
       });
     }
@@ -783,8 +783,8 @@
     const best = getBestOffer(game);
     const url = getGameUrl(game.id);
     const text = isAr()
-      ? `${game.title} (${game.titleAr}) — ${best.discount > 0 ? `خصم -${best.discount}%` : tr.fullPrice} · السعر ${formatPrice(best.price)} عبر ${storeMeta(best.store).name} على LootDrop:`
-      : `${game.title} — ${best.discount > 0 ? `-${best.discount}% off` : tr.fullPrice} · ${formatPrice(best.price)} on ${storeMeta(best.store).name} via LootDrop:`;
+      ? `${game.title} (${game.titleAr}) — ${best.discount > 0 ? `خصم -${best.discount}%` : tr.fullPrice} · السعر ${formatPrice(best.price)} عبر ${storeMeta(best.store).name} على mo24ad:`
+      : `${game.title} — ${best.discount > 0 ? `-${best.discount}% off` : tr.fullPrice} · ${formatPrice(best.price)} on ${storeMeta(best.store).name} via mo24ad:`;
     const waHref = `https://wa.me/?text=${encodeURIComponent(text + "\n" + url)}`;
     const xHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
     return `
@@ -1647,7 +1647,7 @@
       const oldP = best.original > best.price ? best.original : Math.round(best.price * 1.25);
       const newP = targetSAR;
       const link = getGameUrl(g.id);
-      const msg = `🔔 LootDrop — تنبيه نزول سعر!\nاللعبة: ${g.title}\nالسعر القديم: ${oldP} ر.س\nالسعر الجديد: ${newP} ر.س\nالرابط: ${link}`;
+      const msg = `🔔 mo24ad — تنبيه نزول سعر!\nاللعبة: ${g.title}\nالسعر القديم: ${oldP} ر.س\nالسعر الجديد: ${newP} ر.س\nالرابط: ${link}`;
 
       // 1. Worker endpoint delivery if configured (tokens remain server-side only)
       if (state.settings.workerUrl && contact) {
@@ -1662,12 +1662,12 @@
       }
       // 2. Safe local fallback: mailto draft for email OR browser notification + clipboard copy
       if (alertChannel === "email" && contact) {
-        window.open(`mailto:${encodeURIComponent(contact)}?subject=${encodeURIComponent(`LootDrop: ${g.title}`)}&body=${encodeURIComponent(msg)}`, "_blank");
+        window.open(`mailto:${encodeURIComponent(contact)}?subject=${encodeURIComponent(`mo24ad: ${g.title}`)}&body=${encodeURIComponent(msg)}`, "_blank");
       } else if (navigator.clipboard) {
         navigator.clipboard.writeText(msg).catch(() => {});
       }
       if ("Notification" in window && Notification.permission === "granted") {
-        new Notification("LootDrop Test Alert", { body: `${g.title}: ${oldP} → ${newP} SAR` });
+        new Notification("mo24ad Test Alert", { body: `${g.title}: ${oldP} → ${newP} SAR` });
       }
       showToast(isAr() ? "تم تجهيز ونسخ نص التنبيه محلياً بأمان." : "Test alert prepared & copied safely locally.");
     });

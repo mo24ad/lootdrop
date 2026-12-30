@@ -1,5 +1,5 @@
 /**
- * LootDrop Production-Hardened Alert Worker (Cloudflare Workers)
+ * mo24ad Production-Hardened Alert Worker (Cloudflare Workers)
  *
  * Security Guarantees:
  *  1. Zero secrets in browser JS — TELEGRAM_BOT_TOKEN, RESEND_API_KEY & SIGNING_SECRET live only in Worker Secrets.
@@ -16,7 +16,7 @@
  *   npx wrangler secret put SIGNING_SECRET      # any random 32+ char string
  *   npx wrangler secret put TELEGRAM_BOT_TOKEN  # from @BotFather
  *   npx wrangler secret put RESEND_API_KEY      # from resend.com
- *   npx wrangler secret put RESEND_FROM         # e.g. "LootDrop <alerts@yourdomain.com>"
+ *   npx wrangler secret put RESEND_FROM         # e.g. "mo24ad <alerts@yourdomain.com>"
  *   npx wrangler deploy
  */
 
@@ -131,7 +131,7 @@ export default {
         await env.ALERTS_KV.put(key, JSON.stringify(rec));
       }
       return new Response(
-        `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><body style="font-family:system-ui;text-align:center;padding:48px"><h2>✅ تم تأكيد تنبيه LootDrop بنجاح</h2><p>سيصلك إشعار فور نزول السعر إلى الهدف المحدد.</p><a href="https://mo24ad.github.io/lootdrop/">العودة إلى LootDrop</a></body></html>`,
+        `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><body style="font-family:system-ui;text-align:center;padding:48px"><h2>✅ تم تأكيد تنبيه mo24ad بنجاح</h2><p>سيصلك إشعار فور نزول السعر إلى الهدف المحدد.</p><a href="https://mo24ad.github.io/lootdrop/">العودة إلى mo24ad</a></body></html>`,
         { headers: { "Content-Type": "text/html; charset=utf-8" } }
       );
     }
@@ -145,7 +145,7 @@ export default {
       }
       if (env.ALERTS_KV) await env.ALERTS_KV.delete(key);
       return new Response(
-        `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><body style="font-family:system-ui;text-align:center;padding:48px"><h2>تم إلغاء التنبيه وحذف بياناتك</h2><p>لن تصلك أي رسائل أخرى لهذا التنبيه.</p><a href="https://mo24ad.github.io/lootdrop/">العودة إلى LootDrop</a></body></html>`,
+        `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><body style="font-family:system-ui;text-align:center;padding:48px"><h2>تم إلغاء التنبيه وحذف بياناتك</h2><p>لن تصلك أي رسائل أخرى لهذا التنبيه.</p><a href="https://mo24ad.github.io/lootdrop/">العودة إلى mo24ad</a></body></html>`,
         { headers: { "Content-Type": "text/html; charset=utf-8" } }
       );
     }
@@ -195,17 +195,17 @@ export default {
         const unsubUrl = `${url.origin}/unsubscribe?key=${encodeURIComponent(key)}&sig=${uSig}`;
 
         if (channel === "telegram") {
-          const text = `🔔 LootDrop — تأكيد تفعيل التنبيه\nاللعبة: ${title}\nالهدف: ${targetPriceSAR} ر.س\n\nاضغط هنا للتأكيد:\n${confirmUrl}\n\nإلغاء الاشتراك:\n${unsubUrl}`;
+          const text = `🔔 mo24ad — تأكيد تفعيل التنبيه\nاللعبة: ${title}\nالهدف: ${targetPriceSAR} ر.س\n\nاضغط هنا للتأكيد:\n${confirmUrl}\n\nإلغاء الاشتراك:\n${unsubUrl}`;
           await sendTelegram(env.TELEGRAM_BOT_TOKEN, contact, text);
         } else {
           const html = `
             <div dir="rtl" style="font-family:system-ui;line-height:1.7">
-              <h3>تأكيد تنبيه السعر من LootDrop</h3>
+              <h3>تأكيد تنبيه السعر من mo24ad</h3>
               <p>اللعبة: <strong>${escHtml(title)}</strong><br>السعر المستهدف: <strong>${targetPriceSAR} ر.س</strong></p>
               <p><a href="${confirmUrl}" style="display:inline-block;padding:10px 20px;background:#0071E3;color:#fff;border-radius:999px;text-decoration:none">تأكيد وتفعيل التنبيه</a></p>
               <p style="font-size:12px;color:#666">إذا لم تطلب هذا التنبيه، تجاهل الرسالة أو <a href="${unsubUrl}">احذفه هنا</a>.</p>
             </div>`;
-          await sendEmail(env.RESEND_API_KEY, env.RESEND_FROM, contact, `LootDrop: تأكيد تنبيه ${title}`, html);
+          await sendEmail(env.RESEND_API_KEY, env.RESEND_FROM, contact, `mo24ad: تأكيد تنبيه ${title}`, html);
         }
 
         return jsonRes({ ok: true, pendingVerification: true }, 200, cors);
@@ -214,7 +214,7 @@ export default {
       }
     }
 
-    return jsonRes({ ok: true, service: "LootDrop Hardened Alert Worker" }, 200, cors);
+    return jsonRes({ ok: true, service: "mo24ad Hardened Alert Worker" }, 200, cors);
   },
 
   // 4. Automated 6-hour Cron Job: checks live-data.json and alerts ONLY verified subscribers
@@ -245,14 +245,14 @@ export default {
         const oldP = steam?.original || cs?.originalSAR || rec.currentPriceSAR || curPrice;
         const uSig = await hmacSign(env.SIGNING_SECRET, `unsub:${item.name}`);
         const unsubUrl = `${env.WORKER_ORIGIN || ""}/unsubscribe?key=${encodeURIComponent(item.name)}&sig=${uSig}`;
-        const msg = `🔔 LootDrop — نزل سعر ${rec.title}!\nالسعر القديم: ${oldP} ر.س\nالسعر الجديد: ${curPrice} ر.س\nالرابط: ${rec.gameUrl}`;
+        const msg = `🔔 mo24ad — نزل سعر ${rec.title}!\nالسعر القديم: ${oldP} ر.س\nالسعر الجديد: ${curPrice} ر.س\nالرابط: ${rec.gameUrl}`;
 
         let sent = false;
         if (rec.channel === "telegram") {
           sent = await sendTelegram(env.TELEGRAM_BOT_TOKEN, rec.contact, msg);
         } else if (rec.channel === "email") {
-          const html = `<div dir="rtl" style="font-family:system-ui;line-height:1.7"><h3>🔔 نزل سعر ${escHtml(rec.title)}!</h3><p>السعر القديم: <s>${oldP} ر.س</s><br>السعر الجديد: <strong style="color:#0A8442">${curPrice} ر.س</strong></p><p><a href="${escHtml(rec.gameUrl)}">فتح صفحة اللعبة على LootDrop</a></p>${env.WORKER_ORIGIN ? `<p style="font-size:12px;color:#666"><a href="${unsubUrl}">إلغاء التنبيه</a></p>` : ""}</div>`;
-          sent = await sendEmail(env.RESEND_API_KEY, env.RESEND_FROM, rec.contact, `LootDrop: ${rec.title} بسعر ${curPrice} ر.س`, html);
+          const html = `<div dir="rtl" style="font-family:system-ui;line-height:1.7"><h3>🔔 نزل سعر ${escHtml(rec.title)}!</h3><p>السعر القديم: <s>${oldP} ر.س</s><br>السعر الجديد: <strong style="color:#0A8442">${curPrice} ر.س</strong></p><p><a href="${escHtml(rec.gameUrl)}">فتح صفحة اللعبة على mo24ad</a></p>${env.WORKER_ORIGIN ? `<p style="font-size:12px;color:#666"><a href="${unsubUrl}">إلغاء التنبيه</a></p>` : ""}</div>`;
+          sent = await sendEmail(env.RESEND_API_KEY, env.RESEND_FROM, rec.contact, `mo24ad: ${rec.title} بسعر ${curPrice} ر.س`, html);
         }
         if (sent) {
           rec.lastNotifiedPrice = curPrice;

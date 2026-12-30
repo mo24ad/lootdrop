@@ -1,4 +1,4 @@
-# LootDrop — Game Deals & Price Tracker
+# mo24ad — Game Deals & Price Tracker
 
 Minimalist, Apple Podcasts–inspired bilingual (**العربية / English**) web app that tracks and compares game prices and discounts across:
 
