@@ -97,6 +97,7 @@ window.PS_PLUS_FREE_GAMES = [
 window.UPCOMING_RELEASES = [
   {
     id: "up-armatus",
+    releaseStatus: "confirmed",
     title: "Armatus",
     titleAr: "أرماتوس",
     releaseDate: "2027-01-07",
@@ -107,6 +108,7 @@ window.UPCOMING_RELEASES = [
   },
   {
     id: "up-stranger-than-heaven",
+    releaseStatus: "confirmed",
     title: "Stranger Than Heaven",
     titleAr: "سترينجر ذان هيفن",
     releaseDate: "2027-01-15",
@@ -117,6 +119,7 @@ window.UPCOMING_RELEASES = [
   },
   {
     id: "up-titan-quest-2",
+    releaseStatus: "confirmed",
     title: "Titan Quest 2",
     titleAr: "تايتن كويست 2",
     releaseDate: "2027-01-19",
@@ -127,6 +130,7 @@ window.UPCOMING_RELEASES = [
   },
   {
     id: "up-forza-horizon-6",
+    releaseStatus: "confirmed",
     title: "Forza Horizon 6",
     titleAr: "فورزا هورايزن 6",
     releaseDate: "2027-01-26",
@@ -137,6 +141,7 @@ window.UPCOMING_RELEASES = [
   },
   {
     id: "up-witchbrook",
+    releaseStatus: "confirmed",
     title: "Witchbrook",
     titleAr: "ويتشبروك",
     releaseDate: "2027-01-28",
@@ -147,6 +152,7 @@ window.UPCOMING_RELEASES = [
   },
   {
     id: "up-until-dawn-2",
+    releaseStatus: "confirmed",
     title: "Until Dawn 2",
     titleAr: "أنتيل دون 2",
     releaseDate: "2027-01-28",
@@ -157,6 +163,7 @@ window.UPCOMING_RELEASES = [
   },
   {
     id: "up-metro-2039",
+    releaseStatus: "confirmed",
     title: "Metro 2039",
     titleAr: "مترو 2039",
     releaseDate: "2027-02-04",
@@ -167,6 +174,7 @@ window.UPCOMING_RELEASES = [
   },
   {
     id: "up-tomb-raider-atlantis",
+    releaseStatus: "confirmed",
     title: "Tomb Raider: Legacy of Atlantis",
     titleAr: "تومب رايدر: إرث أتلانتس",
     releaseDate: "2027-02-12",
@@ -177,6 +185,7 @@ window.UPCOMING_RELEASES = [
   },
   {
     id: "up-fable",
+    releaseStatus: "confirmed",
     title: "Fable",
     titleAr: "فيبل",
     releaseDate: "2027-02-23",
@@ -187,6 +196,7 @@ window.UPCOMING_RELEASES = [
   },
   {
     id: "up-duskbloods",
+    releaseStatus: "confirmed",
     title: "The Duskbloods",
     titleAr: "ذا داسكبلادز",
     releaseDate: "2027-03-18",
@@ -197,6 +207,7 @@ window.UPCOMING_RELEASES = [
   },
   {
     id: "up-spyro-realm",
+    releaseStatus: "confirmed",
     title: "Spyro: A Realm Beyond",
     titleAr: "سبايرو: عالم ما وراء الخيال",
     releaseDate: "2027-04-02",
@@ -207,6 +218,7 @@ window.UPCOMING_RELEASES = [
   },
   {
     id: "up-exodus",
+    releaseStatus: "confirmed",
     title: "Exodus",
     titleAr: "إكزودس",
     releaseDate: "2027-04-07",
@@ -217,6 +229,7 @@ window.UPCOMING_RELEASES = [
   },
   {
     id: "up-ff7-revelation",
+    releaseStatus: "confirmed",
     title: "Final Fantasy VII Revelation",
     titleAr: "فاينل فانتسي 7 ريفليشن",
     releaseDate: "2027-04-08",
@@ -227,6 +240,7 @@ window.UPCOMING_RELEASES = [
   },
   {
     id: "up-injustice-3",
+    releaseStatus: "confirmed",
     title: "Injustice 3",
     titleAr: "إنجستس 3",
     releaseDate: "2027-04-27",
@@ -237,6 +251,7 @@ window.UPCOMING_RELEASES = [
   },
   {
     id: "up-gow-laufey",
+    releaseStatus: "estimated",
     title: "God of War: Laufey",
     titleAr: "إله الحرب: لوفي",
     releaseDate: "2027-05-20",
@@ -247,6 +262,7 @@ window.UPCOMING_RELEASES = [
   },
   {
     id: "up-persona-4-revival",
+    releaseStatus: "estimated",
     title: "Persona 4 Revival",
     titleAr: "بيرسونا 4 ريفايفل",
     releaseDate: "2027-05-20",
@@ -331,3 +347,66 @@ window.buildStoreUrl = function (game, storeKey, liveEntry) {
   if (storeKey === "switch2" || storeKey === "switch1") return `https://www.nintendo.com/us/search/#q=${q}&p=1&cat=gme`;
   return window.LOOTDROP_SITE_URL;
 };
+
+window.OTHER_SUBSCRIPTIONS = [
+  {
+    id: "gp-forza-5",
+    store: "xbox",
+    service: "Xbox Game Pass",
+    tier: "Ultimate / PC / Standard",
+    tierAr: "Game Pass Ultimate / PC",
+    title: "Forza Horizon 5",
+    titleAr: "فورزا هورايزن 5",
+    image: "assets/steam/forza-horizon-5_cover.jpg",
+    consoles: ["Xbox Series X|S", "Xbox One", "PC"],
+    url: "https://www.xbox.com/en-sa/games/store/forza-horizon-5/9nkx70bbcdrn",
+    verified: true,
+    noteAr: "وصول ضمن الاشتراك (ليس امتلاكاً دائماً) — يتطلب اشتراك Game Pass نشط.",
+    noteEn: "Included with active Game Pass subscription (not permanent ownership).",
+  },
+  {
+    id: "gp-halo-infinite",
+    store: "xbox",
+    service: "Xbox Game Pass",
+    tier: "Ultimate / PC / Standard",
+    tierAr: "Game Pass Ultimate / PC",
+    title: "Halo Infinite (Campaign)",
+    titleAr: "هالو إنفينيت (القصة)",
+    image: "assets/steam/halo-infinite_cover.jpg",
+    consoles: ["Xbox Series X|S", "Xbox One", "PC"],
+    url: "https://www.xbox.com/en-sa/games/halo-infinite",
+    verified: true,
+    noteAr: "طور القصة متاح ضمن اشتراك Game Pass (طور اللعب الجماعي مجاني).",
+    noteEn: "Campaign included with Game Pass (multiplayer is free-to-play).",
+  },
+  {
+    id: "gp-starfield",
+    store: "xbox",
+    service: "Xbox Game Pass",
+    tier: "Ultimate / PC",
+    tierAr: "Game Pass Ultimate / PC",
+    title: "Starfield",
+    titleAr: "ستارفيلد",
+    image: "assets/steam/starfield_cover.jpg",
+    consoles: ["Xbox Series X|S", "PC"],
+    url: "https://www.xbox.com/en-sa/games/starfield",
+    verified: true,
+    noteAr: "متاحة للعب عبر اشتراك Game Pass (تبقى مرتبطة باستمرار الاشتراك).",
+    noteEn: "Playable with active Game Pass subscription.",
+  },
+  {
+    id: "nso-mk8-booster",
+    store: "nintendo",
+    service: "Nintendo Switch Online + Expansion Pack",
+    tier: "Expansion Pack",
+    tierAr: "حزمة التوسعة (Expansion Pack)",
+    title: "Mario Kart 8 Deluxe — Booster Course Pass",
+    titleAr: "ماريو كارت 8 — حزمة المسارات الإضافية",
+    image: "assets/steam/mario-kart-8_cover.jpg",
+    consoles: ["Nintendo Switch", "Switch 2"],
+    url: "https://www.nintendo.com/us/switch/online/",
+    verified: true,
+    noteAr: "مشمولة مع اشتراك Switch Online + Expansion Pack (تتطلب اللعبة الأساسية).",
+    noteEn: "Included with Switch Online + Expansion Pack (base game required).",
+  },
+];

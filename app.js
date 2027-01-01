@@ -20,7 +20,7 @@
         steam: "Steam",
         xbox: "Xbox",
         free: "ألعاب مجانية",
-        calendar: "تقويم الإصدارات",
+        upcoming: "القادمة", search: "بحث", settings: "الإعدادات",
         watch: "متابعة الأسعار",
         saved: "المحفوظة",
       },
@@ -79,7 +79,7 @@
         freeNow: ["ألعاب مجانية الآن", "عروض Epic Games و PlayStation Plus مع تاريخ انتهاء كل عرض"],
         topDeals: ["أقوى التخفيضات اليوم", "أسعار مباشرة من Steam السعودي و CheapShark"],
         watchList: ["بدون تخفيض — أضفها للتنبيه", "ألعاب بالسعر الرسمي حالياً؛ فعّل التنبيه بالإيميل"],
-        calendar: ["تقويم الإصدارات القادمة", "أقرب الألعاب المنتظرة — أضف أي لعبة لقائمة المتابعة"],
+        upcoming: ["الألعاب القادمة", "أقرب الألعاب المنتظرة مع حالة الإصدار"],
         ps: ["PlayStation Store", "حصريات PS5 وأقوى ألعاب المنصة"],
         sw2: ["Nintendo Switch 2 — الجيل الجديد", "مستقلة عن Switch الأصلي · دقة أعلى حتى 4K/120fps"],
         sw1: ["Nintendo Switch — الجيل الأصلي", "تعمل على Switch الأصلي و OLED و Lite"],
@@ -111,8 +111,8 @@
       saveGame: "حفظ في قائمتي", savedGame: "محفوظة في قائمتك",
       freePageTitle: "ألعاب مجانية الآن",
       freePageSub: "عروض مجانية مباشرة من Epic Games Store وقائمة PlayStation Plus مع موعد انتهاء كل عرض.",
-      calPageTitle: "تقويم الإصدارات القادمة",
-      calPageSub: "أقرب الألعاب المعلنة لعام 2027 — أضف أي لعبة لقائمة متابعة الأسعار.",
+      calPageTitle: "الألعاب القادمة",
+      calPageSub: "أحدث الألعاب المعلنة مع حالة تاريخ الإصدار (مؤكد / تقديري / غير محدد).",
       watchPageTitle: "متابعة الأسعار",
       watchPageSub: "كل الألعاب والتخفيضات والإصدارات القادمة التي تتابعها في مكان واحد مع حالة التنبيه.",
       watchActiveSection: "تنبيهات الأسعار النشطة",
@@ -173,7 +173,7 @@
         steam: "Steam",
         xbox: "Xbox",
         free: "Free Games",
-        calendar: "Releases",
+        upcoming: "Upcoming", search: "Search", settings: "Settings",
         watch: "Price Watch",
         saved: "Saved",
       },
@@ -232,7 +232,7 @@
         freeNow: ["Free Games Now", "Epic Games & PlayStation Plus offers with exact expiry dates"],
         topDeals: ["Top Deals Today", "Live prices from Steam SA and CheapShark"],
         watchList: ["Full Price — Watch for Drops", "Set an Email alert for the day a sale drops"],
-        calendar: ["Upcoming Releases", "Closest announced releases — add any title to your watchlist"],
+        upcoming: ["Upcoming Games", "Announced releases with confirmed & estimated dates"],
         ps: ["PlayStation Store", "PS5 exclusives and top console hits"],
         sw2: ["Nintendo Switch 2 — Next Gen", "Separate from original Switch · up to 4K/120fps"],
         sw1: ["Nintendo Switch — Original", "Works on original Switch, OLED & Lite"],
@@ -262,8 +262,8 @@
       saveGame: "Save to Library", savedGame: "Saved",
       freePageTitle: "Free Games Now",
       freePageSub: "Live freebies from Epic Games Store and PlayStation Plus with end dates.",
-      calPageTitle: "Upcoming Release Calendar",
-      calPageSub: "Upcoming 2027 releases — add any title to your price watchlist.",
+      calPageTitle: "Upcoming Games",
+      calPageSub: "Announced upcoming titles with confirmed, estimated, or TBA release status.",
       watchPageTitle: "Price Watch",
       watchPageSub: "Every game and upcoming release you're tracking, with alert status and delivery channel.",
       watchActiveSection: "Active Price Alerts",
@@ -329,6 +329,7 @@
     settings: {
       theme: "light",
       lang: "ar",
+      region: "SA",
       currency: "SAR",
       arabicOnly: false,
       workerUrl: "",
@@ -385,7 +386,14 @@
 
   // Routing & filter state
   let activeTab = "home";
-  let selectedStore = "all"; // all | playstation | switch2 | switch1 | steam | xbox // home | playstation | nintendo | steam | xbox | free | calendar | watch | saved | catalog | game
+  let selectedStore = "all";
+  let storeSubTab = "all"; // all | deals | subs
+  let upStatusFilter = "all";
+  let upPlatFilter = "all";
+  let globalSearchResults = [];
+  let globalSearchLoading = false;
+  let globalSearchError = null;
+  let globalSearchLastQ = ""; // home | playstation | nintendo | steam | xbox | free | calendar | watch | saved | catalog | game
   let activeGameId = null;
   let activeShotIdx = 0;
   let activeMediaMode = "images"; // images | videos
@@ -429,19 +437,14 @@
 
   function formatUpdatedTime(iso) {
     if (!iso) return isAr() ? "غير محدث بعد" : "Not synced yet";
-    try {
-      const dt = new Date(iso);
-      if (isNaN(dt.getTime())) return iso;
-      return dt.toLocaleString(isAr() ? "ar-SA" : "en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
-    } catch { return iso; }
+    if (window.formatGregorianDate) return window.formatGregorianDate(iso, state.settings.lang, true);
+    return iso;
   }
 
   function formatDateShort(iso) {
-    if (!iso) return "";
-    try {
-      const dt = new Date(iso);
-      return dt.toLocaleDateString(isAr() ? "ar-SA" : "en-US", { year: "numeric", month: "short", day: "numeric" });
-    } catch { return iso; }
+    if (!iso) return isAr() ? "غير محدد" : "TBA";
+    if (window.formatGregorianDate) return window.formatGregorianDate(iso, state.settings.lang, false);
+    return iso;
   }
 
   function getCountdownLabel(endIso) {
@@ -711,7 +714,7 @@
           refreshSingleGameCheapShark(g);
         }
       } else { activeTab = "home"; activeGameId = null; }
-    } else if (["playstation", "nintendo", "steam", "xbox", "free", "calendar", "watch", "saved", "catalog"].includes(h)) {
+    } else if (["playstation", "nintendo", "steam", "xbox", "free", "upcoming", "watch", "saved", "catalog", "search"].includes(h)) {
       activeTab = h; activeGameId = null;
     } else { activeTab = "home"; activeGameId = null; }
     renderMain();
@@ -734,8 +737,9 @@
     document.getElementById("themeToggleBtn").innerHTML = state.settings.theme === "dark" ? ICONS.sun : ICONS.moon;
     document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("active", b.dataset.lang === state.settings.lang));
 
-    document.getElementById("topCurrencySelect").innerHTML = Object.entries(window.CURRENCIES)
-      .map(([code, info]) => `<option value="${code}" ${state.settings.currency === code ? "selected" : ""}>${isAr() ? info.labelAr : info.labelEn}</option>`)
+    const regions = window.REGION_STORES || {};
+    document.getElementById("topCurrencySelect").innerHTML = Object.entries(regions)
+      .map(([code, info]) => `<option value="${code}" ${(state.settings.region || "SA") === code ? "selected" : ""}>${info.flag} ${isAr() ? info.labelAr : info.labelEn}</option>`)
       .join("");
 
     const discN = games.filter((g) => getMaxDiscount(g) > 0).length;
@@ -744,16 +748,17 @@
 
     const watchCount = Object.keys(state.alerts).length + state.upcomingWatch.length;
     const dockItems = [
-      { id: "home", label: tr.tabs.home, icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>` },
-      { id: "free", label: tr.tabs.free, icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>` },
-      { id: "calendar", label: tr.tabs.calendar, icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>` },
-      { id: "watch", label: tr.tabs.watch, badge: watchCount, icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>` },
-      { id: "saved", label: tr.tabs.saved, badge: state.saved.length, icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>` },
+      { id: "home", label: tr.tabs.home, icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>` },
+      { id: "free", label: tr.tabs.free, icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>` },
+      { id: "upcoming", label: tr.tabs.upcoming, icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>` },
+      { id: "watch", label: tr.tabs.watch, badge: watchCount, icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>` },
+      { id: "search", label: tr.tabs.search, icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>` },
+      { id: "settings", label: tr.tabs.settings, isAction: true, icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>` },
     ];
     const dockEl = document.getElementById("appleDock");
     if (dockEl) {
       dockEl.innerHTML = dockItems.map((it) => `
-        <button type="button" class="dock-item ${activeTab === it.id ? "active" : ""}" data-route="${it.id}">
+        <button type="button" class="dock-item ${activeTab === it.id ? "active" : ""}" ${it.isAction ? `id="dockSettingsBtn"` : `data-route="${it.id}"`}>
           ${it.icon}
           ${it.badge ? `<span class="dock-badge num">${it.badge}</span>` : ""}
           <span class="dock-label">${it.label}</span>
@@ -1113,7 +1118,7 @@
       ${renderShelf("free", tr.shelves.freeNow[0], tr.shelves.freeNow[1], freeCards, "free")}
       ${renderShelf("deals", tr.shelves.topDeals[0], tr.shelves.topDeals[1], topDeals.map((g) => renderPodCard(g)).join(""), "catalog")}
       ${renderShelf("watch", tr.shelves.watchList[0], tr.shelves.watchList[1], fullPriceGames.map((g) => renderPodCard(g, { showWatchBtn: true })).join(""), "watch")}
-      ${renderShelf("calendar", tr.shelves.calendar[0], tr.shelves.calendar[1], calCards, "calendar")}
+      ${renderShelf("upcoming", tr.shelves.upcoming[0], tr.shelves.upcoming[1], calCards, "upcoming")}
       ${renderShelf("sw2", `<span class="gen-badge sw2"><span class="gen-dot"></span>Switch 2</span> ${tr.shelves.sw2[0]}`, tr.shelves.sw2[1], sw2Games.map((g) => renderPodCard(g, { focusStore: "switch2", portraitTile: true })).join(""), "nintendo")}
       ${renderShelf("sw1", `<span class="gen-badge sw1"><span class="gen-dot"></span>Switch</span> ${tr.shelves.sw1[0]}`, tr.shelves.sw1[1], sw1Games.map((g) => renderPodCard(g, { focusStore: "switch1", portraitTile: true })).join(""), "nintendo")}
       ${renderShelf("ps", tr.shelves.ps[0], tr.shelves.ps[1], psGames.slice(0, 16).map((g) => renderPodCard(g, { focusStore: "playstation" })).join(""), "playstation")}
@@ -1325,33 +1330,81 @@
     `;
   }
 
-  // ==================== RELEASE CALENDAR PAGE ====================
-  function renderCalendarPage() {
+  // ==================== UPCOMING GAMES PAGE (REPLACES CALENDAR) ====================
+  function renderUpcomingPage() {
     const tr = t();
-    const list = getAllUpcoming();
-    const groups = {};
-    list.forEach((item) => {
-      const d = item.releaseDate ? new Date(item.releaseDate) : null;
-      const key = d && !isNaN(d.getTime())
-        ? d.toLocaleDateString(isAr() ? "ar-SA" : "en-US", { year: "numeric", month: "long" })
-        : (isAr() ? "قريباً" : "TBA");
-      if (!groups[key]) groups[key] = [];
-      groups[key].push(item);
+    const all = getAllUpcoming();
+    const filtered = all.filter((item) => {
+      if (upStatusFilter !== "all" && (item.releaseStatus || "confirmed") !== upStatusFilter) return false;
+      if (upPlatFilter !== "all" && !(item.platforms || []).some((pl) => pl.toLowerCase().includes(upPlatFilter.toLowerCase()))) return false;
+      if (searchQuery.trim()) {
+        const q = searchQuery.trim().toLowerCase();
+        const hay = `${item.title} ${item.titleAr || ""} ${item.summaryAr || ""} ${item.summaryEn || ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
     });
+
+    const statusBadge = (st) => {
+      if (st === "confirmed") return `<span class="src-badge live">${isAr() ? "تاريخ مؤكد" : "Confirmed"}</span>`;
+      if (st === "estimated") return `<span class="src-badge est">${isAr() ? "تاريخ تقديري" : "Estimated"}</span>`;
+      return `<span class="src-badge est">${isAr() ? "غير محدد (TBA)" : "TBA"}</span>`;
+    };
+
     return `
       <div class="podcasts-title-row">
         <div>
           <h1 class="podcasts-h1">${tr.calPageTitle}</h1>
-          <p class="podcasts-sub">${tr.calPageSub}</p>
+          <p class="podcasts-sub">${tr.calPageSub} · <span class="num-rtl">${filtered.length}</span></p>
         </div>
         <button type="button" class="btn-secondary" data-route="home">${tr.backHome}</button>
       </div>
-      ${Object.entries(groups).map(([month, items]) => `
-        <section class="calendar-month">
-          <h2 class="calendar-month-title">${esc(month)} <span class="tab-count num">${items.length}</span></h2>
-          <div class="calendar-grid">${items.map(renderCalendarCard).join("")}</div>
-        </section>
-      `).join("")}
+      <div class="filter-panel">
+        <div class="filter-grid">
+          <div class="filter-field">
+            <label>${isAr() ? "حالة الإصدار" : "Release Status"}</label>
+            <select id="upStatusSel">
+              <option value="all" ${upStatusFilter === "all" ? "selected" : ""}>${tr.allLabel}</option>
+              <option value="confirmed" ${upStatusFilter === "confirmed" ? "selected" : ""}>${isAr() ? "مؤكد" : "Confirmed"}</option>
+              <option value="estimated" ${upStatusFilter === "estimated" ? "selected" : ""}>${isAr() ? "تقديري" : "Estimated"}</option>
+              <option value="tba" ${upStatusFilter === "tba" ? "selected" : ""}>TBA</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label>${tr.filterPlatform}</label>
+            <select id="upPlatSel">
+              <option value="all" ${upPlatFilter === "all" ? "selected" : ""}>${tr.allLabel}</option>
+              <option value="PS5" ${upPlatFilter === "PS5" ? "selected" : ""}>PS5</option>
+              <option value="Switch 2" ${upPlatFilter === "Switch 2" ? "selected" : ""}>Switch 2</option>
+              <option value="Switch" ${upPlatFilter === "Switch" ? "selected" : ""}>Nintendo Switch</option>
+              <option value="Xbox" ${upPlatFilter === "Xbox" ? "selected" : ""}>Xbox</option>
+              <option value="PC" ${upPlatFilter === "PC" ? "selected" : ""}>PC</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="calendar-grid">
+        ${filtered.map((item) => {
+          const isTracked = state.upcomingWatch.includes(item.id);
+          return `
+            <article class="cal-card">
+              <div class="cal-top">
+                <div>
+                  <div class="cal-title">${esc(item.title)}</div>
+                  <div style="font-size:12px;color:var(--ink-secondary)">${esc(isAr() ? item.titleAr : item.genre)}</div>
+                </div>
+                <span class="cal-date-pill num-rtl">${formatDateShort(item.releaseDate)}</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">${statusBadge(item.releaseStatus || "confirmed")}</div>
+              ${item.summaryAr ? `<p class="cal-desc">${esc(isAr() ? item.summaryAr : item.summaryEn)}</p>` : ""}
+              <div class="cal-plats">${(item.platforms || []).map((pl) => `<span class="cal-plat-pill">${esc(pl)}</span>`).join("")}</div>
+              <button type="button" class="watch-cta-btn ${isTracked ? "active" : ""}" data-track-upcoming="${esc(item.id)}" style="margin-top:auto">
+                ${ICONS.bell(isTracked)}<span>${isTracked ? tr.upcomingAdded : tr.addUpcoming}</span>
+              </button>
+            </article>
+          `;
+        }).join("")}
+      </div>
     `;
   }
 
@@ -1560,9 +1613,55 @@
           </div>
         </div>
       </div>
-      ${list.length
+      ${["playstation", "steam", "xbox"].includes(activeTab) ? `
+        <div class="pill-strip" style="margin-bottom:16px">
+          <button type="button" class="filter-pill ${storeSubTab === "all" ? "active" : ""}" data-store-sub="all">${isAr() ? "كل الألعاب" : "All Games"}</button>
+          <button type="button" class="filter-pill ${storeSubTab === "deals" ? "active" : ""}" data-store-sub="deals">${isAr() ? "التخفيضات" : "Deals"}</button>
+          <button type="button" class="filter-pill ${storeSubTab === "subs" ? "active" : ""}" data-store-sub="subs">${isAr() ? "كتالوج الاشتراكات" : "Subscriptions"}</button>
+        </div>
+      ` : ""}
+      ${storeSubTab === "subs" && ["playstation", "xbox"].includes(activeTab) ? `
+        <div class="gp-panel" style="margin-bottom:16px">
+          <p style="font-size:13px;color:var(--ink-secondary)">${isAr() ? "ملاحظة: الألعاب أدناه متاحة ضمن الاشتراك الشهري وليست امتلاكاً دائماً." : "Note: Titles below are subscription access, not permanent ownership."}</p>
+        </div>
+        <div class="free-grid">
+          ${(activeTab === "playstation" ? (window.PS_PLUS_FREE_GAMES || []) : (window.OTHER_SUBSCRIPTIONS || []).filter((x) => x.store === "xbox")).map(renderFreeCard).join("")}
+        </div>
+      ` : (list.length
         ? `<div class="games-grid">${list.map((g) => renderPodCard(g, { focusStore: effStore, showWatchBtn: getMaxDiscount(g, effStore) === 0 })).join("")}</div>`
-        : `<div class="empty-state"><h3>${tr.noResults}</h3><p>${tr.emptySub}</p><button type="button" class="btn-primary" id="resetFiltersBtn">${tr.resetFilters}</button></div>`}
+        : `<div class="empty-state"><h3>${tr.noResults}</h3><p>${tr.emptySub}</p><button type="button" class="btn-primary" id="resetFiltersBtn">${tr.resetFilters}</button></div>`)}
+      ${searchQuery.trim().length >= 2 ? `
+        <section style="margin-top:28px">
+          <div class="shelf-header">
+            <div class="shelf-title-wrap">
+              <h2 class="shelf-title">${isAr() ? "نتائج البحث العالمي (CheapShark PC)" : "Global Store Search (CheapShark PC)"}</h2>
+              <p class="shelf-subtitle">${isAr() ? "بحث مباشر خارج القائمة المحفوظة — قد لا يشمل متاجر الكونسول المغلقة" : "Live search beyond the local catalog (PC stores via CheapShark)"}</p>
+            </div>
+          </div>
+          ${globalSearchLoading ? `<p style="color:var(--ink-secondary)">${isAr() ? "جاري البحث العالمي..." : "Searching global stores..."}</p>` :
+            globalSearchError ? `<p style="color:var(--like)">${esc(globalSearchError)}</p>` :
+            globalSearchResults.length ? `
+              <div class="games-grid">
+                ${globalSearchResults.map((r) => `
+                  <article class="pod-card">
+                    <div class="pod-art">
+                      ${r.thumb ? `<img class="fg-art" src="${esc(r.thumb)}" alt="${esc(r.title)}" loading="lazy" />` : ""}
+                      <div class="media-badges"><span class="badge badge-discount">CheapShark</span></div>
+                    </div>
+                    <div class="pod-info">
+                      <div class="pod-title" title="${esc(r.title)}">${esc(r.title)}</div>
+                      <div class="pod-price-row">
+                        <span class="pod-price discounted num-rtl">${formatPrice(r.cheapestSAR)}</span>
+                        <span class="src-badge live dot">${tr.liveBadge}</span>
+                      </div>
+                      ${r.dealURL ? `<a class="plat-card-link" style="margin-top:6px" href="${esc(r.dealURL)}" target="_blank" rel="noopener noreferrer">${tr.openStore}</a>` : ""}
+                    </div>
+                  </article>
+                `).join("")}
+              </div>
+            ` : `<p style="color:var(--ink-secondary)">${isAr() ? "لا توجد نتائج إضافية في CheapShark." : "No additional CheapShark results."}</p>`}
+        </section>
+      ` : ""}
     `;
   }
 
@@ -1604,7 +1703,7 @@
     const main = document.getElementById("appMain");
     if (activeTab === "game" && activeGameId) main.innerHTML = renderDedicatedGamePage(activeGameId);
     else if (activeTab === "free") main.innerHTML = renderFreeGamesPage();
-    else if (activeTab === "calendar") main.innerHTML = renderCalendarPage();
+    else if (activeTab === "upcoming") main.innerHTML = renderUpcomingPage();
     else if (activeTab === "watch") main.innerHTML = renderWatchPage();
     else if (activeTab === "saved") main.innerHTML = renderSaved();
     else if (activeTab === "nintendo" || (activeTab !== "saved" && isNinSearch(searchQuery))) main.innerHTML = renderNintendoHub();
@@ -1828,6 +1927,12 @@
     document.querySelectorAll("[data-track-upcoming]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); toggleUpcoming(b.dataset.trackUpcoming); }));
     document.querySelectorAll("[data-nin-filter]").forEach((b) => b.addEventListener("click", () => { nintendoFilter = b.dataset.ninFilter; renderMain(); }));
     document.querySelectorAll("[data-saved-tab]").forEach((b) => b.addEventListener("click", () => { savedSubTab = b.dataset.savedTab; renderMain(); }));
+    document.querySelectorAll("[data-store-sub]").forEach((b) => b.addEventListener("click", () => {
+      storeSubTab = b.dataset.storeSub;
+      if (storeSubTab === "deals") filterMinDisc = "10";
+      else if (storeSubTab === "all") filterMinDisc = "all";
+      renderMain();
+    }));
     document.querySelectorAll("[data-copy-url]").forEach((b) => b.addEventListener("click", () => {
       if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copyUrl).catch(() => {});
       showToast(t().copied);
@@ -1863,6 +1968,16 @@
     bindVal("fDisc", (v) => { filterMinDisc = v; });
     bindVal("sortSelect", (v) => { sortBy = v; });
 
+    const dsb = document.getElementById("dockSettingsBtn");
+    if (dsb) dsb.addEventListener("click", openSettings);
+    const upSt = document.getElementById("upStatusSel");
+    if (upSt) upSt.addEventListener("change", (e) => { upStatusFilter = e.target.value; renderMain(); });
+    const upPl = document.getElementById("upPlatSel");
+    if (upPl) upPl.addEventListener("change", (e) => { upPlatFilter = e.target.value; renderMain(); });
+    document.querySelectorAll("[data-route='search']").forEach((b) => b.addEventListener("click", () => {
+      sp.classList.add("open");
+      setTimeout(() => si.focus(), 100);
+    }));
     const rf = document.getElementById("resetFiltersBtn");
     if (rf) rf.addEventListener("click", () => { activeGenre = "all"; filterPlatform = "all"; filterMinPrice = ""; filterMaxPrice = ""; filterMinDisc = "all"; searchQuery = ""; document.getElementById("globalSearch").value = ""; renderMain(); });
   }
@@ -1870,18 +1985,38 @@
   function init() {
     document.getElementById("brandHome").addEventListener("click", () => { searchQuery = ""; document.getElementById("globalSearch").value = ""; navigateTo("home"); });
     document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => { state.settings.lang = b.dataset.lang; saveState(); renderMain(); }));
-    document.getElementById("topCurrencySelect").addEventListener("change", (e) => { state.settings.currency = e.target.value; saveState(); renderMain(); });
+    document.getElementById("topCurrencySelect").addEventListener("change", (e) => {
+      const regCode = e.target.value;
+      state.settings.region = regCode;
+      state.settings.currency = (window.REGION_STORES?.[regCode]?.currency) || "SAR";
+      saveState();
+      renderMain();
+    });
     document.getElementById("topSyncBtn").addEventListener("click", () => fetchLiveDataJson(true));
     document.getElementById("themeToggleBtn").addEventListener("click", () => { state.settings.theme = state.settings.theme === "dark" ? "light" : "dark"; saveState(); syncChrome(); });
-    document.getElementById("settingsBtn").addEventListener("click", openSettings);
+    const tsb = document.getElementById("topSavedBtn"); if (tsb) tsb.addEventListener("click", () => navigateTo("saved"));
 
     const sp = document.getElementById("searchPanel"), si = document.getElementById("globalSearch");
-    document.getElementById("searchToggleBtn").addEventListener("click", () => { if (sp.classList.toggle("open")) setTimeout(() => si.focus(), 100); });
     document.getElementById("searchClearBtn").addEventListener("click", () => { searchQuery = ""; si.value = ""; sp.classList.remove("open"); renderMain(); });
+    let searchTimer = null;
     si.addEventListener("input", (e) => {
       searchQuery = e.target.value;
-      if (activeTab === "game") activeTab = "catalog";
+      if (activeTab === "game" || activeTab === "search") activeTab = "catalog";
       renderMain();
+      clearTimeout(searchTimer);
+      const q = searchQuery.trim();
+      if (q.length >= 2 && window.StoreService && q !== globalSearchLastQ) {
+        globalSearchLoading = true;
+        globalSearchError = null;
+        searchTimer = setTimeout(async () => {
+          globalSearchLastQ = q;
+          const res = await window.StoreService.searchCheapSharkGlobal(q);
+          globalSearchLoading = false;
+          globalSearchResults = res.results || [];
+          globalSearchError = res.error;
+          renderMain();
+        }, 380);
+      }
     });
 
     document.querySelectorAll("[data-close-modal]").forEach((b) => b.addEventListener("click", closeAllModals));
